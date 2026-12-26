@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 重庆专升本《高等数学》全公式必背速记手册（完整版）</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --amber-bg: #fffbeb;
+    --amber-border: #f59e0b;
+    --amber-text: #92400e;
+    --red-bg: #fef2f2;
+    --red-border: #ef4444;
+    --red-text: #991b1b;
+    --green-bg: #ecfdf5;
+    --green-border: #10b981;
+    --green-text: #065f46;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* Mobile sticky header */
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mobile-bar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .m-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .m-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 80;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer-close {
+    display: none;
+    float: right;
+    border: none;
+    background: #f1f5f9;
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* Back to top */
+  .back-top {
+    position: fixed;
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.95);
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+  .back-top.show { display: flex; }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    max-width: 1340px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 268px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+  }
+  .sidebar-title { font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 4px; }
+  .sidebar-sub { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+  .toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    text-align: center;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li { margin-bottom: 3px; }
+  .nav-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6.5px 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: background .15s;
+  }
+  .nav-list a:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-tag { font-size: 11px; color: #d97706; font-weight: 600; }
+
+  /* Main */
+  .main {
+    flex: 1;
+    padding: 26px 34px 64px;
+    max-width: 1040px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #fff;
+    border-radius: 16px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: 0.4px; }
+  .hero p { margin: 4px 0; opacity: 0.93; font-size: 14px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+  }
+
+  /* Module Cards */
+  .module {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--primary-soft);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .module-header h2 { margin: 0; font-size: 19.5px; color: #111827; }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge-high { background: #fee2e2; color: #b91c1c; }
+  .badge-mid { background: #fef3c7; color: #b45309; }
+  .badge-easy { background: #d1fae5; color: #047857; }
+  .badge-base { background: #ede9fe; color: #6d28d9; }
+
+  h3 {
+    font-size: 15.5px;
+    color: #1e40af;
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--primary);
+  }
+  ul, ol { padding-left: 20px; margin: 6px 0 12px; }
+  li { margin-bottom: 6px; }
+
+  /* Callouts */
+  .box {
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin: 12px 0;
+    border-left: 4px solid;
+    font-size: 14.5px;
+  }
+  .box-mnem { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+  .box-trap { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+  .box-tip { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+  .box-formula {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: #1e3a8a;
+    text-align: center;
+    padding: 12px 14px;
+    font-size: 15.5px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .formula-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+  .formula-item {
+    background: rgba(255,255,255,0.82);
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0 14px;
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th { background: #f8fafc; font-weight: 700; color: #1e293b; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fcfcfd; }
+  .center-table th, .center-table td { text-align: center; }
+
+  /* Grid cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin: 10px 0;
+  }
+  .mini-card {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .mini-card h4 { margin: 0 0 8px; font-size: 14.5px; color: #1d4ed8; }
+
+  /* Pure CSS Math Typography (100% offline!) */
+  .m {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.06em;
+    white-space: nowrap;
+  }
+  .m i { font-style: italic; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.15;
+    font-size: 0.9em;
+  }
+  .frac .num { border-bottom: 1.2px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .op-stack {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.0;
+    margin: 0 2px;
+  }
+  .op-stack .op-main { font-size: 1.03em; }
+  .op-stack .op-sub { font-size: 0.7em; }
+
+  .big-op {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+  .big-op .sym { font-size: 1.42em; line-height: 1; margin-right: 1px; }
+  .big-op .lims {
+    display: inline-flex;
+    flex-direction: column;
+    font-size: 0.67em;
+    line-height: 1.1;
+    margin-right: 3px;
+  }
+  .sqrt { display: inline-flex; align-items: baseline; vertical-align: baseline; }
+  .sqrt .rad { font-size: 1.08em; margin-right: 1px; }
+  .sqrt .rad-body { border-top: 1.2px solid currentColor; padding: 0 3px; line-height: 1.25; }
+
+  .vec { display: inline-block; position: relative; font-weight: 700; font-style: italic; }
+  .vec::after {
+    content: "→";
+    position: absolute;
+    top: -0.68em;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.65em;
+    font-style: normal;
+    font-weight: 400;
+  }
+  .bar { border-top: 1.2px solid currentColor; padding-top: 1px; }
+
+  .mat, .det {
+    display: inline-grid;
+    gap: 2px 10px;
+    padding: 3px 8px;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    line-height: 1.3;
+  }
+  .mat { border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor; border-radius: 6px; }
+  .det { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
+  .cols-2 { grid-template-columns: repeat(2, auto); }
+  .cols-3 { grid-template-columns: repeat(3, auto); }
+
+  /* Quiz / Mask mode */
+  body.quiz-mode .mask {
+    background: #cbd5e1;
+    color: transparent !important;
+    border-radius: 5px;
+    padding: 2px 6px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: all .18s;
+  }
+  body.quiz-mode .mask * { color: transparent !important; border-color: transparent !important; }
+  @media (hover: hover) {
+    body.quiz-mode .mask:hover { background: #fef9c3; color: inherit !important; }
+    body.quiz-mode .mask:hover * { color: inherit !important; border-color: currentColor !important; }
+  }
+  body.quiz-mode .mask.revealed { background: #fef9c3; color: inherit !important; }
+  body.quiz-mode .mask.revealed * { color: inherit !important; border-color: currentColor !important; }
+
+  /* Responsive mobile */
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .drawer-close { display: inline-block; }
+    .layout { display: block; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 82vw;
+      height: 100vh;
+      z-index: 90;
+      transform: translateX(-105%);
+      transition: transform .22s ease;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.16);
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { padding: 12px 10px calc(64px + env(safe-area-inset-bottom, 0px)); max-width: 100%; }
+    .module { padding: 15px 13px; margin-bottom: 14px; border-radius: 12px; scroll-margin-top: 60px; }
+    .hero { padding: 18px 15px; border-radius: 14px; margin-bottom: 14px; }
+    .hero h1 { font-size: 18.5px; line-height: 1.35; }
+    .hero p { font-size: 13px; }
+    .pill { font-size: 11.5px; padding: 3px 9px; }
+    .module-header h2 { font-size: 17px; }
+    h3 { font-size: 14.5px; margin: 16px 0 8px; }
+    body { font-size: 14.5px; line-height: 1.7; }
+    ul, ol { padding-left: 18px; }
+    .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+    .mini-card { padding: 11px 12px; }
+    .box { padding: 10px 12px; font-size: 13.8px; }
+    .box-formula { font-size: 14px; padding: 10px; }
+    table { font-size: 13px; }
+    th, td { padding: 7px 8px; }
+    .m { white-space: normal; }
+    .frac, .op-stack, .big-op, .sqrt, .mat, .det { white-space: nowrap; }
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .sidebar, .mobile-bar, .drawer-backdrop, .back-top { display: none !important; }
+    .main { max-width: 100%; padding: 0; }
+    .hero { background: #1d4ed8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .module { box-shadow: none; break-inside: avoid-page; border: 1px solid #d1d5db; }
+    .table-wrap { overflow: visible; }
+    body.quiz-mode .mask, body.quiz-mode .mask * {
+      background: transparent !important;
+      color: inherit !important;
+      border-color: currentColor !important;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- 手机端吸顶栏 -->
+<header class="mobile-bar">
+  <button class="m-btn" onclick="openDrawer()" aria-label="打开目录">☰ 目录</button>
+  <span class="mobile-bar-title">2027 重庆专升本·高数全公式</span>
+  <div class="mobile-actions">
+    <button id="mobileQuizBtn" class="m-btn" onclick="toggleQuiz()">🧠 遮罩</button>
+  </div>
+</header>
+<div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+
+<div class="layout">
+  <!-- 左侧导航栏（手机端为侧滑抽屉） -->
+  <aside id="sidebar" class="sidebar">
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="关闭目录">✕</button>
+    <div class="sidebar-title">2027 重庆专升本 · 高数</div>
+    <div class="sidebar-sub">全公式必背速记手册（完整版）</div>
+    <div class="toolbar">
+      <button id="quizBtn" class="btn" onclick="toggleQuiz()">🧠 开启背诵遮罩自测</button>
+      <button class="btn" onclick="window.print()">🖨️ 打印 / 另存为 PDF</button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#map">📌 备考优先级地图</a></li>
+      <li><a href="#m0">零、初等数学全基础 <span class="nav-tag">地基必背</span></a></li>
+      <li><a href="#m1">一、函数、极限与连续 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#m2">二、一元函数微分学 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#m3">三、一元函数积分学 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#m4">四、常微分方程 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#m5">五、向量与空间几何 <span class="nav-tag">★★</span></a></li>
+      <li><a href="#m6">六、多元函数微积分 <span class="nav-tag">★★</span></a></li>
+      <li><a href="#m7">七、无穷级数 <span class="nav-tag">★★</span></a></li>
+      <li><a href="#m8">八、线性代数 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#m9">九、概率论初步 <span class="nav-tag">★★</span></a></li>
+      <li><a href="#traps">🚫 12大丢分避坑清单</a></li>
+    </ul>
+  </aside>
+
+  <!-- 主体内容 -->
+  <main class="main">
+    <section class="hero">
+      <h1>2027 重庆专升本《高等数学》全公式速记手册</h1>
+      <p>零基础初等数学地基 + 重庆考纲 9 大模块全公式 · 一册在手不用翻书</p>
+      <div class="hero-pills">
+        <span class="pill">满分 120 分 / 120 分钟</span>
+        <span class="pill">含三角全公式 / 诱导公式 / 反三角</span>
+        <span class="pill">手机/电脑离线秒开</span>
+        <span class="pill">支持遮罩自测 &amp; 导出 PDF</span>
+      </div>
+    </section>
+
+    <!-- 优先级地图 -->
+    <section id="map" class="module">
+      <div class="module-header">
+        <h2>📌 备考记忆优先级地图</h2>
+        <span class="badge badge-easy">先打地基，再抓大头</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>优先级</th><th>模块</th><th>分值参考</th><th>记忆策略</th></tr></thead>
+        <tbody>
+          <tr><td><b>地基（先扫盲）</b></td><td>模块零：初等数学（三角/对数/代数/数列）</td><td>贯穿全卷</td><td>不会 sec/csc/cot、诱导公式、对数互化，后面根本算不动，先背熟！</td></tr>
+          <tr><td><b>第一梯队</b></td><td>极限与连续、一元微分、一元积分</td><td>约 50%</td><td>核心计算大头，公式必须滚瓜烂熟</td></tr>
+          <tr><td><b>第二梯队</b></td><td>线性代数、常微分方程、概率论初步</td><td>约 35%</td><td>套路最固定，背完公式就能稳拿分</td></tr>
+          <tr><td><b>第三梯队</b></td><td>多元微积分、无穷级数、向量与空间几何</td><td>约 15%</td><td>紧抓固定高频题型（极值、二重积分、收敛域、平面直线）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="box box-tip">
+        💡 <b>用法提示</b>：点击顶部/左侧 <b>“🧠 遮罩”</b> 按钮可隐藏核心公式进行自测，手机轻点即可显示答案，再点重新隐藏。
+      </div>
+    </section>
+
+    <!-- 模块零：初等数学全基础 -->
+    <section id="m0" class="module">
+      <div class="module-header">
+        <h2>模块零：初等数学必备全公式（高数地基）</h2>
+        <span class="badge badge-base">零基础必背 · 全卷通用</span>
+      </div>
+
+      <h3>0.1 六大三角函数定义（彻底搞懂 sec, csc, cot！）</h3>
+      <div class="box box-formula">
+        <div class="formula-row">
+          <div class="formula-item"><b>正切</b>：<span class="m mask">tan <i>x</i> = <span class="frac"><span class="num">sin <i>x</i></span><span class="den">cos <i>x</i></span></span></span></div>
+          <div class="formula-item"><b>余切</b>：<span class="m mask">cot <i>x</i> = <span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">tan <i>x</i></span></span></span></div>
+          <div class="formula-item"><b>正割</b>：<span class="m mask">sec <i>x</i> = <span class="frac"><span class="num">1</span><span class="den">cos <i>x</i></span></span></span></div>
+          <div class="formula-item"><b>余割</b>：<span class="m mask">csc <i>x</i> = <span class="frac"><span class="num">1</span><span class="den">sin <i>x</i></span></span></span></div>
+        </div>
+      </div>
+      <div class="box box-mnem">
+        🗣️ <b>sec / csc 永不记混口诀</b>：<b>“s 配 c，c 配 s（首字母相反互为倒数）”</b><br>
+        • <b>s</b>ec = 1 / <b>c</b>os（正割是余弦的倒数）；　<b>c</b>sc = 1 / <b>s</b>in（余割是正弦的倒数）；　cot = 1 / tan（余切是正切的倒数）。
+      </div>
+
+      <h3>0.2 特殊角三角函数值完整表</h3>
+      <div class="table-wrap"><table class="center-table">
+        <thead>
+          <tr><th>弧度 / 角度</th><th>0 (0°)</th><th><span class="m"><span class="frac"><span class="num">π</span><span class="den">6</span></span></span> (30°)</th><th><span class="m"><span class="frac"><span class="num">π</span><span class="den">4</span></span></span> (45°)</th><th><span class="m"><span class="frac"><span class="num">π</span><span class="den">3</span></span></span> (60°)</th><th><span class="m"><span class="frac"><span class="num">π</span><span class="den">2</span></span></span> (90°)</th><th>π (180°)</th><th><span class="m"><span class="frac"><span class="num">3π</span><span class="den">2</span></span></span> (270°)</th><th>2π (360°)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>sin <i>x</i></b></td><td>0</td><td><span class="m mask"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></td><td><span class="m mask"><span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span></span></td><td><span class="m mask"><span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="rad-body">3</span></span></span><span class="den">2</span></span></span></td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+          <tr><td><b>cos <i>x</i></b></td><td>1</td><td><span class="m mask"><span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="rad-body">3</span></span></span><span class="den">2</span></span></span></td><td><span class="m mask"><span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="rad-body">2</span></span></span><span class="den">2</span></span></span></td><td><span class="m mask"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></td><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+          <tr><td><b>tan <i>x</i></b></td><td>0</td><td><span class="m mask"><span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="rad-body">3</span></span></span><span class="den">3</span></span></span></td><td><span class="m mask">1</span></td><td><span class="m mask"><span class="sqrt"><span class="rad">√</span><span class="rad-body">3</span></span></span></td><td>不存在</td><td>0</td><td>不存在</td><td>0</td></tr>
+          <tr><td><b>cot <i>x</i></b></td><td>不存在</td><td><span class="m mask"><span class="sqrt"><span class="rad">√</span><span class="rad-body">3</span></span></span></td><td><span class="m mask">1</span></td><td><span class="m mask"><span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="rad-body">3</span></span></span><span class="den">3</span></span></span></td><td>0</td><td>不存在</td><td>0</td><td>不存在</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>0.3 三角函数诱导公式全表</h3>
+      <div class="box box-mnem">
+        🗣️ <b>诱导公式万能口诀</b>：<b>“奇变偶不变，符号看象限”</b><br>
+        • <b>奇变偶不变</b>：看角里面 <span class="m"><span class="frac"><span class="num">π</span><span class="den">2</span></span></span> 的倍数是奇数还是偶数——奇数倍（如 <span class="m"><span class="frac"><span class="num">π</span><span class="den">2</span></span>, <span class="frac"><span class="num">3π</span><span class="den">2</span></span></span>）函数名互变（sin↔cos，tan↔cot）；偶数倍（如 <span class="m">π, 2π</span>）函数名不变。<br>
+        • <b>符号看象限</b>：把 <span class="m"><i>x</i></span> 当成<b>锐角（第一象限）</b>，看<b>原函数</b>所在象限的正负号！（象限符号口诀：<b>“一全正，二正弦，三正切，四余弦”</b>）。
+      </div>
+      <div class="table-wrap"><table class="center-table">
+        <thead><tr><th>角的形式</th><th>sin</th><th>cos</th><th>tan</th><th>记忆要点</th></tr></thead>
+        <tbody>
+          <tr><td><b><span class="m">−<i>x</i></span></b>（负角）</td><td><span class="m mask">−sin <i>x</i></span></td><td><span class="m mask">cos <i>x</i></span></td><td><span class="m mask">−tan <i>x</i></span></td><td>只有 cos 是偶函数吃掉负号</td></tr>
+          <tr><td><b><span class="m">π − <i>x</i></span></b>（二象限）</td><td><span class="m mask">sin <i>x</i></span></td><td><span class="m mask">−cos <i>x</i></span></td><td><span class="m mask">−tan <i>x</i></span></td><td>二象限仅 sin 为正</td></tr>
+          <tr><td><b><span class="m">π + <i>x</i></span></b>（三象限）</td><td><span class="m mask">−sin <i>x</i></span></td><td><span class="m mask">−cos <i>x</i></span></td><td><span class="m mask">tan <i>x</i></span></td><td>三象限仅 tan 为正</td></tr>
+          <tr><td><b><span class="m">2π − <i>x</i></span></b>（四象限）</td><td><span class="m mask">−sin <i>x</i></span></td><td><span class="m mask">cos <i>x</i></span></td><td><span class="m mask">−tan <i>x</i></span></td><td>四象限仅 cos 为正</td></tr>
+          <tr><td><b><span class="m"><span class="frac"><span class="num">π</span><span class="den">2</span></span> − <i>x</i></span></b>（一象限）</td><td><span class="m mask">cos <i>x</i></span></td><td><span class="m mask">sin <i>x</i></span></td><td><span class="m mask">cot <i>x</i></span></td><td>奇数倍变名，一象限全正</td></tr>
+          <tr><td><b><span class="m"><span class="frac"><span class="num">π</span><span class="den">2</span></span> + <i>x</i></span></b>（二象限）</td><td><span class="m mask">cos <i>x</i></span></td><td><span class="m mask">−sin <i>x</i></span></td><td><span class="m mask">−cot <i>x</i></span></td><td>奇数倍变名，看原函数在二象限符号</td></tr>
+          <tr><td><b><span class="m"><span class="frac"><span class="num">3π</span><span class="den">2</span></span> − <i>x</i></span></b>（三象限）</td><td><span class="m mask">−cos <i>x</i></span></td><td><span class="m mask">−sin <i>x</i></span></td><td><span class="m mask">cot <i>x</i></span></td><td>奇数倍变名，三象限仅 tan 正</td></tr>
+          <tr><td><b><span class="m"><span class="frac"><span class="num">3π</span><span class="den">2</span></span> + <i>x</i></span></b>（四象限）</td><td><span class="m mask">−cos <i>x</i></span></td><td><span class="m mask">sin <i>x</i></span></td><td><span class="m mask">−cot <i>x</i></span></td><td>奇数倍变名，四象限仅 cos 正</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:4px;font-size:13.5px;color:var(--muted);">周期性：<span class="m">sin(<i>x</i> + 2<i>k</i>π) = sin <i>x</i></span>，<span class="m">cos(<i>x</i> + 2<i>k</i>π) = cos <i>x</i></span>，<span class="m">tan(<i>x</i> + <i>k</i>π) = tan <i>x</i></span>（<span class="m"><i>k</i> ∈ <b>Z</b></span>）。</p>
+
+      <h3>0.4 三角恒等变形全套（平方 / 和差 / 倍角 / 降幂 / 积化和差 / 万能公式）</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1. 平方关系 &amp; 二倍角 &amp; 降幂（最高频！）</h4>
+          <ul>
+            <li><span class="m">sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> = 1</span></li>
+            <li><span class="m mask">1 + tan<sup>2</sup><i>x</i> = sec<sup>2</sup><i>x</i></span>；　<span class="m mask">1 + cot<sup>2</sup><i>x</i> = csc<sup>2</sup><i>x</i></span></li>
+            <li><span class="m">sin 2<i>x</i> = 2 sin <i>x</i> cos <i>x</i></span>；　<span class="m">tan 2<i>x</i> = <span class="frac"><span class="num">2 tan <i>x</i></span><span class="den">1 − tan<sup>2</sup><i>x</i></span></span></span></li>
+            <li><span class="m">cos 2<i>x</i> = cos<sup>2</sup><i>x</i> − sin<sup>2</sup><i>x</i> = 2 cos<sup>2</sup><i>x</i> − 1 = 1 − 2 sin<sup>2</sup><i>x</i></span></li>
+            <li><b>降幂（积分必用）</b>：<span class="m mask">sin<sup>2</sup><i>x</i> = <span class="frac"><span class="num">1 − cos 2<i>x</i></span><span class="den">2</span></span></span>；　<span class="m mask">cos<sup>2</sup><i>x</i> = <span class="frac"><span class="num">1 + cos 2<i>x</i></span><span class="den">2</span></span></span></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>2. 和差角公式 &amp; 万能公式</h4>
+          <ul>
+            <li><span class="m">sin(<i>α</i> ± <i>β</i>) = sin <i>α</i> cos <i>β</i> ± cos <i>α</i> sin <i>β</i></span></li>
+            <li><span class="m">cos(<i>α</i> ± <i>β</i>) = cos <i>α</i> cos <i>β</i> ∓ sin <i>α</i> sin <i>β</i></span>（符号相反！）</li>
+            <li><span class="m">tan(<i>α</i> ± <i>β</i>) = <span class="frac"><span class="num">tan <i>α</i> ± tan <i>β</i></span><span class="den">1 ∓ tan <i>α</i> tan <i>β</i></span></span></span></li>
+            <li><b>万能公式</b>（令 <span class="m"><i>t</i> = tan <span class="frac"><span class="num"><i>x</i></span><span class="den">2</span></span></span>）：<span class="m">sin <i>x</i> = <span class="frac"><span class="num">2<i>t</i></span><span class="den">1+<i>t</i><sup>2</sup></span></span></span>，<span class="m">cos <i>x</i> = <span class="frac"><span class="num">1−<i>t</i><sup>2</sup></span><span class="den">1+<i>t</i><sup>2</sup></span></span></span>，<span class="m">d<i>x</i> = <span class="frac"><span class="num">2</span><span class="den">1+<i>t</i><sup>2</sup></span></span> d<i>t</i></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mini-card" style="margin-top:8px;">
+        <h4>3. 积化和差 &amp; 和差化积（极限/积分备用）</h4>
+        <ul>
+          <li><b>积化和差</b>：<span class="m">sin <i>α</i> cos <i>β</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>[sin(<i>α</i>+<i>β</i>) + sin(<i>α</i>−<i>β</i>)]</span>；　<span class="m">cos <i>α</i> cos <i>β</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>[cos(<i>α</i>+<i>β</i>) + cos(<i>α</i>−<i>β</i>)]</span>；　<span class="m">sin <i>α</i> sin <i>β</i> = −<span class="frac"><span class="num">1</span><span class="den">2</span></span>[cos(<i>α</i>+<i>β</i>) − cos(<i>α</i>−<i>β</i>)]</span></li>
+          <li><b>和差化积</b>：<span class="m">sin <i>α</i> + sin <i>β</i> = 2 sin <span class="frac"><span class="num"><i>α</i>+<i>β</i></span><span class="den">2</span></span> cos <span class="frac"><span class="num"><i>α</i>−<i>β</i></span><span class="den">2</span></span></span>；　<span class="m">sin <i>α</i> − sin <i>β</i> = 2 cos <span class="frac"><span class="num"><i>α</i>+<i>β</i></span><span class="den">2</span></span> sin <span class="frac"><span class="num"><i>α</i>−<i>β</i></span><span class="den">2</span></span></span>；　<span class="m">cos <i>α</i> + cos <i>β</i> = 2 cos <span class="frac"><span class="num"><i>α</i>+<i>β</i></span><span class="den">2</span></span> cos <span class="frac"><span class="num"><i>α</i>−<i>β</i></span><span class="den">2</span></span></span>；　<span class="m">cos <i>α</i> − cos <i>β</i> = −2 sin <span class="frac"><span class="num"><i>α</i>+<i>β</i></span><span class="den">2</span></span> sin <span class="frac"><span class="num"><i>α</i>−<i>β</i></span><span class="den">2</span></span></span></li>
+        </ul>
+      </div>
+
+      <h3>0.5 反三角函数定义域、值域与必背极限</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>函数</th><th>定义域</th><th>值域</th><th>性质与核心结论（必背！）</th></tr></thead>
+        <tbody>
+          <tr><td><b><span class="m">arcsin <i>x</i></span></b></td><td><span class="m">[−1, 1]</span></td><td><span class="m">[−<span class="frac"><span class="num">π</span><span class="den">2</span></span>, <span class="frac"><span class="num">π</span><span class="den">2</span></span>]</span></td><td>奇函数；<span class="m">arcsin 0 = 0, arcsin <span class="frac"><span class="num">1</span><span class="den">2</span></span> = <span class="frac"><span class="num">π</span><span class="den">6</span></span>, arcsin 1 = <span class="frac"><span class="num">π</span><span class="den">2</span></span></span></td></tr>
+          <tr><td><b><span class="m">arccos <i>x</i></span></b></td><td><span class="m">[−1, 1]</span></td><td><span class="m">[0, π]</span></td><td>非奇非偶；<span class="m mask">arcsin <i>x</i> + arccos <i>x</i> = <span class="frac"><span class="num">π</span><span class="den">2</span></span></span></td></tr>
+          <tr><td><b><span class="m">arctan <i>x</i></span></b></td><td><span class="m">(−∞, +∞)</span></td><td><span class="m">(−<span class="frac"><span class="num">π</span><span class="den">2</span></span>, <span class="frac"><span class="num">π</span><span class="den">2</span></span>)</span></td><td>奇函数；<b>极限必背</b>：<span class="m mask">lim<sub><i>x</i>→+∞</sub> arctan <i>x</i> = <span class="frac"><span class="num">π</span><span class="den">2</span></span></span>，<span class="m mask">lim<sub><i>x</i>→−∞</sub> arctan <i>x</i> = −<span class="frac"><span class="num">π</span><span class="den">2</span></span></span></td></tr>
+          <tr><td><b><span class="m">arccot <i>x</i></span></b></td><td><span class="m">(−∞, +∞)</span></td><td><span class="m">(0, π)</span></td><td><span class="m">arctan <i>x</i> + arccot <i>x</i> = <span class="frac"><span class="num">π</span><span class="den">2</span></span></span>；<span class="m">lim<sub><i>x</i>→+∞</sub> arccot <i>x</i> = 0</span>，<span class="m">lim<sub><i>x</i>→−∞</sub> arccot <i>x</i> = π</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>0.6 指数、对数、因式分解、数列与几何基础</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>指数与对数运算法则（超级高频！）</h4>
+          <ul>
+            <li><b>指数</b>：<span class="m"><i>a</i><sup>0</sup> = 1</span>，<span class="m"><i>a</i><sup>−<i>p</i></sup> = <span class="frac"><span class="num">1</span><span class="den"><i>a</i><sup><i>p</i></sup></span></span></span>，<span class="m"><i>a</i><sup><i>m</i>/<i>n</i></sup> = <sup><i>n</i></sup><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i><sup><i>m</i></sup></span></span></span>，<span class="m"><i>a</i><sup><i>m</i></sup>·<i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup></span>，<span class="m">(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup></span></li>
+            <li><b>对数特殊值</b>：<span class="m">ln 1 = 0</span>，<span class="m">ln <i>e</i> = 1</span>，<span class="m">log<sub><i>a</i></sub>1 = 0</span>，<span class="m">log<sub><i>a</i></sub><i>a</i> = 1</span></li>
+            <li><b>对数运算</b>：<span class="m">ln(<i>MN</i>) = ln <i>M</i> + ln <i>N</i></span>；<span class="m">ln <span class="frac"><span class="num"><i>M</i></span><span class="den"><i>N</i></span></span> = ln <i>M</i> − ln <i>N</i></span>；<span class="m">ln <i>M</i><sup><i>k</i></sup> = <i>k</i> ln <i>M</i></span></li>
+            <li><b>换底与指对互化（必背！）</b>：<span class="m">log<sub><i>a</i></sub><i>b</i> = <span class="frac"><span class="num">ln <i>b</i></span><span class="den">ln <i>a</i></span></span></span>；<span class="m mask"><i>u</i><sup><i>v</i></sup> = <i>e</i><sup><i>v</i> ln <i>u</i></sup></span>；<span class="m"><i>e</i><sup>ln <i>x</i></sup> = <i>x</i></span></li>
+            <li><b>图像极限</b>：<span class="m"><i>e</i><sup>+∞</sup> = +∞</span>，<span class="m"><i>e</i><sup>−∞</sup> = 0</span>，<span class="m">ln(0<sup>+</sup>) = −∞</span>，<span class="m">ln(+∞) = +∞</span></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>因式分解、数列求和与常用几何</h4>
+          <ul>
+            <li><b>乘法公式</b>：<span class="m"><i>a</i><sup>2</sup>−<i>b</i><sup>2</sup> = (<i>a</i>−<i>b</i>)(<i>a</i>+<i>b</i>)</span>；<span class="m">(<i>a</i>±<i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup>±2<i>ab</i>+<i>b</i><sup>2</sup></span>；<span class="m"><i>a</i><sup>3</sup>±<i>b</i><sup>3</sup> = (<i>a</i>±<i>b</i>)(<i>a</i><sup>2</sup>∓<i>ab</i>+<i>b</i><sup>2</sup>)</span>；<span class="m">(<i>a</i>±<i>b</i>)<sup>3</sup> = <i>a</i><sup>3</sup>±3<i>a</i><sup>2</sup><i>b</i>+3<i>ab</i><sup>2</sup>±<i>b</i><sup>3</sup></span></li>
+            <li><b>根式有理化</b>：<span class="m"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i></span></span> − <span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>b</i></span></span> = <span class="frac"><span class="num"><i>a</i>−<i>b</i></span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i></span></span>+<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>b</i></span></span></span></span></span></li>
+            <li><b>二次方程</b>：<span class="m"><i>x</i> = <span class="frac"><span class="num">−<i>b</i>±<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>b</i><sup>2</sup>−4<i>ac</i></span></span></span><span class="den">2<i>a</i></span></span></span>；韦达 <span class="m"><i>x</i><sub>1</sub>+<i>x</i><sub>2</sub>=−<i>b</i>/<i>a</i>, <i>x</i><sub>1</sub><i>x</i><sub>2</sub>=<i>c</i>/<i>a</i></span></li>
+            <li><b>数列求和</b>：等差 <span class="m"><i>S</i><sub><i>n</i></sub> = <span class="frac"><span class="num"><i>n</i>(<i>a</i><sub>1</sub>+<i>a</i><sub><i>n</i></sub>)</span><span class="den">2</span></span></span>；等比 <span class="m"><i>S</i><sub><i>n</i></sub> = <span class="frac"><span class="num"><i>a</i><sub>1</sub>(1−<i>q</i><sup><i>n</i></sup>)</span><span class="den">1−<i>q</i></span></span></span>；<span class="m">1+2+···+<i>n</i> = <span class="frac"><span class="num"><i>n</i>(<i>n</i>+1)</span><span class="den">2</span></span></span>；<span class="m">1<sup>2</sup>+···+<i>n</i><sup>2</sup> = <span class="frac"><span class="num"><i>n</i>(<i>n</i>+1)(2<i>n</i>+1)</span><span class="den">6</span></span></span>；<span class="m">0! = 1</span></li>
+            <li><b>常用几何</b>：圆面积 <span class="m">π<i>r</i><sup>2</sup></span>；椭圆 <span class="m"><span class="frac"><span class="num"><i>x</i><sup>2</sup></span><span class="den"><i>a</i><sup>2</sup></span></span>+<span class="frac"><span class="num"><i>y</i><sup>2</sup></span><span class="den"><i>b</i><sup>2</sup></span></span>=1</span> 面积 <span class="m">π<i>ab</i></span>；球体积 <span class="m"><span class="frac"><span class="num">4</span><span class="den">3</span></span>π<i>r</i><sup>3</sup></span>；圆锥体积 <span class="m"><span class="frac"><span class="num">1</span><span class="den">3</span></span>π<i>r</i><sup>2</sup><i>h</i></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块一 -->
+    <section id="m1" class="module">
+      <div class="module-header">
+        <h2>模块一：函数、极限与连续</h2>
+        <span class="badge badge-high">考频 ★★★ 核心地基</span>
+      </div>
+
+      <h3>1.1 定义域 6 大限制 &amp; 奇偶性</h3>
+      <ul>
+        <li><b>求定义域必查 6 条</b>：① 分母 ≠ 0；② 偶次根号内 ≥ 0；③ 对数真数 &gt; 0；④ <span class="m">arcsin / arccos</span> 内部 ∈ [−1, 1]；⑤ <span class="m">tan</span> 内部 ≠ <span class="m"><i>k</i>π + π/2</span>；⑥ <span class="m">0<sup>0</sup></span> 无意义。</li>
+        <li><b>奇偶性运算</b>：奇±奇=奇，偶±偶=偶；奇×奇=偶，偶×偶=偶，奇×偶=奇。</li>
+        <li><b>高频奇函数</b>：<span class="m"><i>x</i><sup>2n+1</sup>, sin <i>x</i>, tan <i>x</i>, arcsin <i>x</i>, arctan <i>x</i>, ln <span class="frac"><span class="num">1+<i>x</i></span><span class="den">1−<i>x</i></span></span>, ln(<i>x</i>+<span class="sqrt"><span class="rad">√</span><span class="rad-body">1+<i>x</i><sup>2</sup></span></span>), <span class="frac"><span class="num"><i>e</i><sup><i>x</i></sup>−<i>e</i><sup>−<i>x</i></sup></span><span class="den">2</span></span></span>。</li>
+        <li><b>高频偶函数</b>：<span class="m"><i>x</i><sup>2n</sup>, |<i>x</i>|, cos <i>x</i>, <span class="frac"><span class="num"><i>e</i><sup><i>x</i></sup>+<i>e</i><sup>−<i>x</i></sup></span><span class="den">2</span></span></span>。</li>
+      </ul>
+
+      <h3>1.2 两个重要极限、1<sup>∞</sup> 秒杀 &amp; 极限性质</h3>
+      <div class="box box-formula">
+        <div class="formula-row">
+          <div class="formula-item"><span class="m"><span class="op-stack"><span class="op-main">lim</span><span class="op-sub">□→0</span></span> <span class="frac"><span class="num">sin □</span><span class="den">□</span></span> = <span class="mask">1</span></span></div>
+          <div class="formula-item"><span class="m"><span class="op-stack"><span class="op-main">lim</span><span class="op-sub">□→0</span></span> (1 + □)<sup>1/□</sup> = <span class="mask"><i>e</i></span></span></div>
+          <div class="formula-item"><b>1<sup>∞</sup> 秒杀</b>：<span class="m">lim <i>u</i><sup><i>v</i></sup> = <span class="mask"><i>e</i><sup>lim <i>v</i>(<i>u</i> − 1)</sup></span></span></div>
+        </div>
+      </div>
+      <ul>
+        <li><b>无穷小 × 有界函数 = 无穷小</b>（高频秒杀：如 <span class="m">lim<sub><i>x</i>→0</sub> <i>x</i> sin(1/<i>x</i>) = 0</span>；<span class="m">lim<sub><i>x</i>→∞</sub> <span class="frac"><span class="num">cos <i>x</i></span><span class="den"><i>x</i></span></span> = 0</span>）。</li>
+        <li><b>两大存在准则</b>：① <b>夹逼准则</b>（<span class="m"><i>g</i>(<i>x</i>) ≤ <i>f</i>(<i>x</i>) ≤ <i>h</i>(<i>x</i>)</span> 且两边极限同为 <span class="m"><i>A</i></span> ⇒ 中间极限为 <span class="m"><i>A</i></span>）；② <b>单调有界准则</b>（单调有界数列必有极限）。</li>
+        <li><b>必须分左右极限的 4 种情况</b>：分段函数分界点、<span class="m"><i>e</i><sup>1/<i>x</i></sup></span>（<span class="m">0<sup>+</sup>→+∞, 0<sup>−</sup>→0</span>）、<span class="m">arctan(1/<i>x</i>)</span>（<span class="m">0<sup>+</sup>→π/2, 0<sup>−</sup>→−π/2</span>）、<span class="m">|<i>x</i>|/<i>x</i></span>（<span class="m">0<sup>+</sup>→1, 0<sup>−</sup>→−1</span>）。</li>
+      </ul>
+
+      <h3>1.3 等价无穷小替换表（当 <span class="m"><i>x</i> → 0</span> 时）</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>阶数分组</th><th>等价公式（<span class="m"><i>x</i> → 0</span>）</th><th>记忆提示</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>一阶主族（全等于 <i>x</i>）</b></td>
+            <td><span class="m mask">sin <i>x</i> ~ tan <i>x</i> ~ arcsin <i>x</i> ~ arctan <i>x</i> ~ ln(1+<i>x</i>) ~ <i>e</i><sup><i>x</i></sup> − 1 ~ <i>x</i></span></td>
+            <td>6 个核心函数全等价于 <span class="m"><i>x</i></span></td>
+          </tr>
+          <tr>
+            <td><b>一阶变形族</b></td>
+            <td><span class="m mask"><i>a</i><sup><i>x</i></sup> − 1 ~ <i>x</i> ln <i>a</i></span>；　<span class="m mask">(1+<i>x</i>)<sup><i>α</i></sup> − 1 ~ <i>αx</i></span>（特例 <span class="m"><span class="sqrt"><span class="rad">√</span><span class="rad-body">1+<i>x</i></span></span> − 1 ~ <span class="frac"><span class="num">1</span><span class="den">2</span></span><i>x</i></span>）</td>
+            <td>换底乘 <span class="m">ln <i>a</i></span>，幂次直接提指数 <span class="m"><i>α</i></span></td>
+          </tr>
+          <tr>
+            <td><b>二阶高频族</b></td>
+            <td><span class="m mask">1 − cos <i>x</i> ~ <span class="frac"><span class="num">1</span><span class="den">2</span></span><i>x</i><sup>2</sup></span>；　<span class="m mask"><i>x</i> − ln(1+<i>x</i>) ~ <span class="frac"><span class="num">1</span><span class="den">2</span></span><i>x</i><sup>2</sup></span></td>
+            <td>见 <span class="m">1 − cos <i>x</i></span> 立刻换 <span class="m"><span class="frac"><span class="num">1</span><span class="den">2</span></span><i>x</i><sup>2</sup></span></td>
+          </tr>
+          <tr>
+            <td><b>三阶进阶族</b></td>
+            <td><span class="m mask"><i>x</i> − sin <i>x</i> ~ <span class="frac"><span class="num">1</span><span class="den">6</span></span><i>x</i><sup>3</sup></span>；　<span class="m mask">tan <i>x</i> − <i>x</i> ~ <span class="frac"><span class="num">1</span><span class="den">3</span></span><i>x</i><sup>3</sup></span><br><span class="m mask">arcsin <i>x</i> − <i>x</i> ~ <span class="frac"><span class="num">1</span><span class="den">6</span></span><i>x</i><sup>3</sup></span>；　<span class="m mask"><i>x</i> − arctan <i>x</i> ~ <span class="frac"><span class="num">1</span><span class="den">3</span></span><i>x</i><sup>3</sup></span></td>
+            <td>sin / arcsin 配 <span class="m">1/6</span>，tan / arctan 配 <span class="m">1/3</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="box box-trap">
+        ⚠️ <b>避坑口诀</b>：<b>“乘除随便换，加减慎替换”</b>（加减法中若替换后同阶项抵消为 0，绝对不能换！）。无穷小比较：<span class="m">lim <i>α</i>/<i>β</i> = 0</span> 叫高阶无穷小 <span class="m"><i>α</i> = <i>o</i>(<i>β</i>)</span>；<span class="m">= <i>c</i> ≠ 0</span> 叫同阶；<span class="m">= 1</span> 叫等价。
+      </div>
+
+      <h3>1.4 极限计算优先级 &amp; 间断点分类</h3>
+      <ul>
+        <li><b>无穷大阶数口诀（<span class="m"><i>x</i> → +∞</span>）</b>：<span class="mask"><b>对数 &lt; 幂函数 &lt; 指数 &lt; 阶乘</b>（<span class="m">ln<sup><i>α</i></sup><i>x</i> ≪ <i>x</i><sup><i>β</i></sup> ≪ <i>a</i><sup><i>x</i></sup> ≪ <i>n</i>!</span>）</span>。</li>
+        <li><b>七种未定式变形</b>：<span class="m">0/0, ∞/∞</span> 用洛必达/等价替换；<span class="m">0·∞</span> 翻一个到分母；<span class="m">∞−∞</span> 通分或有理化；<span class="m">1<sup>∞</sup></span> 用秒杀公式；<span class="m">0<sup>0</sup>, ∞<sup>0</sup></span> 化为 <span class="m"><i>e</i><sup>lim <i>v</i> ln <i>u</i></sup></span>。</li>
+        <li><b>连续三要素</b>：<span class="m">lim<sub><i>x</i>→<i>x</i><sub>0</sub><sup>−</sup></sub> <i>f</i>(<i>x</i>) = lim<sub><i>x</i>→<i>x</i><sub>0</sub><sup>+</sup></sub> <i>f</i>(<i>x</i>) = <i>f</i>(<i>x</i><sub>0</sub>)</span>。</li>
+      </ul>
+      <div class="box box-mnem">
+        🗣️ <b>间断点分类口诀</b>：<b>“左右都存第一类，相等可去不等跳；至少一个不存在，无穷振荡第二类。”</b><br>
+        • 闭区间连续核心定理：最值定理、有界性、介值定理、<b>零点定理</b>（<span class="m"><i>f</i>(<i>a</i>)·<i>f</i>(<i>b</i>) &lt; 0 ⇒ ∃ <i>ξ</i> ∈ (<i>a</i>,<i>b</i>), <i>f</i>(<i>ξ</i>) = 0</span>）。
+      </div>
+    </section>
+
+    <!-- 模块二 -->
+    <section id="m2" class="module">
+      <div class="module-header">
+        <h2>模块二：一元函数微分学（导数、微分与应用）</h2>
+        <span class="badge badge-high">考频 ★★★ 必背重镇</span>
+      </div>
+
+      <h3>2.1 概念关系、导数定义与微分</h3>
+      <ul>
+        <li><b>一元函数关系链</b>：<span class="mask"><b>可导 ⇔ 可微 ⇒ 连续</b></span>（反之不成立，反例 <span class="m"><i>y</i> = |<i>x</i>|</span> 在 <span class="m"><i>x</i> = 0</span>）。</li>
+        <li><b>导数定义秒杀</b>：<span class="m"><span class="op-stack"><span class="op-main">lim</span><span class="op-sub"><i>h</i>→0</span></span> <span class="frac"><span class="num"><i>f</i>(<i>x</i><sub>0</sub>+<i>ah</i>) − <i>f</i>(<i>x</i><sub>0</sub>+<i>bh</i>)</span><span class="den"><i>ch</i></span></span> = <span class="mask"><span class="frac"><span class="num"><i>a</i> − <i>b</i></span><span class="den"><i>c</i></span></span> <i>f</i> '(<i>x</i><sub>0</sub>)</span></span></li>
+        <li><b>微分定义与近似</b>：<span class="m">d<i>y</i> = <i>f</i> '(<i>x</i>) d<i>x</i></span>；一阶微分形式不变性 <span class="m">d<i>y</i> = <i>f</i> '(<i>u</i>) d<i>u</i></span>；近似计算 <span class="m"><i>f</i>(<i>x</i><sub>0</sub>+Δ<i>x</i>) ≈ <i>f</i>(<i>x</i><sub>0</sub>) + <i>f</i> '(<i>x</i><sub>0</sub>)Δ<i>x</i></span>。</li>
+      </ul>
+
+      <h3>2.2 全部 16 个基本求导公式（按“家族 + 正负号规律”成组记）</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>家族</th><th>公式（成对记忆）</th><th>记忆规律</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>幂指对家族</b></td>
+            <td>
+              <span class="m">(<i>C</i>)' = 0</span>；　<span class="m">(<i>x</i><sup><i>μ</i></sup>)' = <span class="mask"><i>μx</i><sup><i>μ</i>−1</sup></span></span>（特例 <span class="m">(<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i></span></span>)' = <span class="frac"><span class="num">1</span><span class="den">2<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i></span></span></span></span></span>，<span class="m">(<span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)' = −<span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup>2</sup></span></span></span>）<br>
+              <span class="m">(<i>e</i><sup><i>x</i></sup>)' = <i>e</i><sup><i>x</i></sup></span>；　<span class="m">(<i>a</i><sup><i>x</i></sup>)' = <span class="mask"><i>a</i><sup><i>x</i></sup> ln <i>a</i></span></span><br>
+              <span class="m">(ln|<i>x</i>|)' = <span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span></span>；　<span class="m">(log<sub><i>a</i></sub> <i>x</i>)' = <span class="mask"><span class="frac"><span class="num">1</span><span class="den"><i>x</i> ln <i>a</i></span></span></span></span>
+            </td>
+            <td>指数求导 <b>乘</b> <span class="m">ln <i>a</i></span><br>对数求导 <b>除</b> <span class="m">ln <i>a</i></span></td>
+          </tr>
+          <tr>
+            <td><b>三角家族</b></td>
+            <td>
+              <span class="m">(sin <i>x</i>)' = <span class="mask">cos <i>x</i></span></span>；　<span class="m">(cos <i>x</i>)' = <span class="mask">−sin <i>x</i></span></span><br>
+              <span class="m">(tan <i>x</i>)' = <span class="mask">sec<sup>2</sup><i>x</i></span></span>；　<span class="m">(cot <i>x</i>)' = <span class="mask">−csc<sup>2</sup><i>x</i></span></span><br>
+              <span class="m">(sec <i>x</i>)' = <span class="mask">sec <i>x</i> tan <i>x</i></span></span>；　<span class="m">(csc <i>x</i>)' = <span class="mask">−csc <i>x</i> cot <i>x</i></span></span>
+            </td>
+            <td><b>正函数导正，余函数（co 开头）导负！</b><br>正切配正割，余切配余割</td>
+          </tr>
+          <tr>
+            <td><b>反三角家族</b></td>
+            <td>
+              <span class="m">(arcsin <i>x</i>)' = <span class="mask"><span class="frac"><span class="num">1</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body">1−<i>x</i><sup>2</sup></span></span></span></span></span></span>；　<span class="m">(arccos <i>x</i>)' = <span class="mask">−<span class="frac"><span class="num">1</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body">1−<i>x</i><sup>2</sup></span></span></span></span></span></span><br>
+              <span class="m">(arctan <i>x</i>)' = <span class="mask"><span class="frac"><span class="num">1</span><span class="den">1+<i>x</i><sup>2</sup></span></span></span></span>；　<span class="m">(arccot <i>x</i>)' = <span class="mask">−<span class="frac"><span class="num">1</span><span class="den">1+<i>x</i><sup>2</sup></span></span></span></span>
+            </td>
+            <td>两对互为相反数，<br>带 <b>co</b> 依然是负号！</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3>2.3 求导法则、高阶导数与切法线</h3>
+      <ul>
+        <li><b>四则运算</b>：<span class="m">(<i>uv</i>)' = <i>u</i>'<i>v</i> + <i>uv</i>'</span>；<span class="m">(<span class="frac"><span class="num"><i>u</i></span><span class="den"><i>v</i></span></span>)' = <span class="frac"><span class="num"><i>u</i>'<i>v</i> − <i>uv</i>'</span><span class="den"><i>v</i><sup>2</sup></span></span></span>；反函数导数 <span class="m"><span class="frac"><span class="num">d<i>x</i></span><span class="den">d<i>y</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">d<i>y</i>/d<i>x</i></span></span></span>。</li>
+        <li><b>隐函数求导</b>：两边对 <span class="m"><i>x</i></span> 求导，见 <span class="m"><i>y</i></span> 乘 <span class="m"><i>y</i>'</span>；或公式法 <span class="m"><i>y</i>' = −<span class="frac"><span class="num"><i>F</i><sub><i>x</i></sub></span><span class="den"><i>F</i><sub><i>y</i></sub></span></span></span>。</li>
+        <li><b>参数方程求导</b>：<span class="m"><span class="frac"><span class="num">d<i>y</i></span><span class="den">d<i>x</i></span></span> = <span class="frac"><span class="num"><i>y</i>'(<i>t</i>)</span><span class="den"><i>x</i>'(<i>t</i>)</span></span></span>，　<b>二阶导</b>：<span class="m mask"><span class="frac"><span class="num">d<sup>2</sup><i>y</i></span><span class="den">d<i>x</i><sup>2</sup></span></span> = <span class="frac"><span class="num"><span class="frac"><span class="num">d</span><span class="den">d<i>t</i></span></span>(<span class="frac"><span class="num">d<i>y</i></span><span class="den">d<i>x</i></span></span>)</span><span class="den"><i>x</i>'(<i>t</i>)</span></span></span>（⚠️ <b>别忘再除 <i>x</i>'(<i>t</i>)</b>）。</li>
+        <li><b>对数求导法</b>：幂指函数 <span class="m"><i>y</i> = <i>u</i>(<i>x</i>)<sup><i>v</i>(<i>x</i>)</sup></span> 或连乘除，先两边取 <span class="m">ln</span> 再求导。</li>
+        <li><b>高阶导数公式</b>：<span class="m">(<i>e</i><sup><i>ax</i></sup>)<sup>(<i>n</i>)</sup> = <i>a</i><sup><i>n</i></sup><i>e</i><sup><i>ax</i></sup></span>；<span class="m">(<i>x</i><sup><i>n</i></sup>)<sup>(<i>n</i>)</sup> = <i>n</i>!</span>；<span class="m">(sin <i>x</i>)<sup>(<i>n</i>)</sup> = sin(<i>x</i>+<span class="frac"><span class="num"><i>n</i>π</span><span class="den">2</span></span>)</span>；<span class="m">(cos <i>x</i>)<sup>(<i>n</i>)</sup> = cos(<i>x</i>+<span class="frac"><span class="num"><i>n</i>π</span><span class="den">2</span></span>)</span>；<span class="m">(ln(1+<i>x</i>))<sup>(<i>n</i>)</sup> = (−1)<sup><i>n</i>−1</sup><span class="frac"><span class="num">(<i>n</i>−1)!</span><span class="den">(1+<i>x</i>)<sup><i>n</i></sup></span></span></span>；莱布尼茨公式 <span class="m">(<i>uv</i>)<sup>(<i>n</i>)</sup> = ∑<sub><i>k</i>=0</sub><sup><i>n</i></sup> <i>C</i><sub><i>n</i></sub><sup><i>k</i></sup> <i>u</i><sup>(<i>n</i>−<i>k</i>)</sup><i>v</i><sup>(<i>k</i>)</sup></span>。</li>
+        <li><b>切线与法线</b>：切线 <span class="m"><i>y</i> − <i>y</i><sub>0</sub> = <i>f</i> '(<i>x</i><sub>0</sub>)(<i>x</i> − <i>x</i><sub>0</sub>)</span>；法线 <span class="m"><i>y</i> − <i>y</i><sub>0</sub> = −<span class="frac"><span class="num">1</span><span class="den"><i>f</i> '(<i>x</i><sub>0</sub>)</span></span>(<i>x</i> − <i>x</i><sub>0</sub>)</span>。</li>
+      </ul>
+
+      <h3>2.4 三大中值定理与导数几何应用</h3>
+      <ul>
+        <li><b>罗尔定理</b>：闭连、开导、<span class="m"><i>f</i>(<i>a</i>)=<i>f</i>(<i>b</i>) ⇒ <i>f</i> '(<i>ξ</i>)=0</span>。（辅助函数：<span class="m"><i>f</i>'+<i>kf</i>=0</span> 构造 <span class="m"><i>e</i><sup><i>kx</i></sup><i>f</i></span>；<span class="m"><i>f</i>'<i>g</i>+<i>fg</i>'=0</span> 构造 <span class="m"><i>fg</i></span>；<span class="m"><i>f</i>'<i>g</i>−<i>fg</i>'=0</span> 构造 <span class="m"><i>f</i>/<i>g</i></span>）。</li>
+        <li><b>拉格朗日中值定理</b>：<span class="m mask"><i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>) = <i>f</i> '(<i>ξ</i>)(<i>b</i> − <i>a</i>)</span>；　<b>柯西中值定理</b>：<span class="m"><span class="frac"><span class="num"><i>f</i>(<i>b</i>)−<i>f</i>(<i>a</i>)</span><span class="den"><i>g</i>(<i>b</i>)−<i>g</i>(<i>a</i>)</span></span> = <span class="frac"><span class="num"><i>f</i> '(<i>ξ</i>)</span><span class="den"><i>g</i>'(<i>ξ</i>)</span></span></span>。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>研究对象</th><th>看几阶导</th><th>判定标准</th><th>记忆口诀</th></tr></thead>
+        <tbody>
+          <tr><td><b>单调性</b></td><td>一阶导 <span class="m"><i>f</i>'</span></td><td><span class="m"><i>f</i>' &gt; 0</span> 增，<span class="m"><i>f</i>' &lt; 0</span> 减</td><td>正增负减</td></tr>
+          <tr><td><b>极值与最值</b></td><td><span class="m"><i>f</i>'</span> 与 <span class="m"><i>f</i>''</span></td><td>嫌疑点：驻点或不可导点。<br>一阶法：左正右负极大，左负右正极小。<br>二阶法：<span class="m"><i>f</i>'(<i>x</i><sub>0</sub>)=0</span> 且 <span class="m"><i>f</i>''&gt;0</span> 极小，<span class="m">&lt;0</span> 极大。<br>闭区间最值：比较所有极值点与端点 <span class="m"><i>f</i>(<i>a</i>), <i>f</i>(<i>b</i>)</span></td><td><b>“正笑极小（∪），负哭极大（∩）”</b></td></tr>
+          <tr><td><b>凹凸与拐点</b></td><td>二阶导 <span class="m"><i>f</i>''</span></td><td>同济标准：<span class="m"><i>f</i>'' &gt; 0</span> 为<b>凹（∪）</b>，<span class="m"><i>f</i>'' &lt; 0</span> 为<b>凸（∩）</b>；拐点需左右 <span class="m"><i>f</i>''</span> 变号</td><td>拐点必须写坐标 <b><span class="m">(<i>x</i><sub>0</sub>, <i>f</i>(<i>x</i><sub>0</sub>))</span></b></td></tr>
+          <tr><td><b>渐近线</b></td><td>求极限</td><td>水平：<span class="m">lim<sub><i>x</i>→∞</sub> <i>f</i>(<i>x</i>)=<i>C</i> ⇒ <i>y</i>=<i>C</i></span>；铅直：<span class="m">lim<sub><i>x</i>→<i>x</i><sub>0</sub></sub> <i>f</i>(<i>x</i>)=∞ ⇒ <i>x</i>=<i>x</i><sub>0</sub></span><br>斜：<span class="m"><i>k</i>=lim <i>f</i>(<i>x</i>)/<i>x</i>, <i>b</i>=lim[<i>f</i>(<i>x</i>)−<i>kx</i>] ⇒ <i>y</i>=<i>kx</i>+<i>b</i></span></td><td>水平看无穷，铅直找无定义点</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 模块三 -->
+    <section id="m3" class="module">
+      <div class="module-header">
+        <h2>模块三：一元函数积分学（不定积分 + 定积分）</h2>
+        <span class="badge badge-high">考频 ★★★ 分值最大</span>
+      </div>
+
+      <h3>3.1 全部 20 个基本不定积分公式（一网打尽，别忘 + C！）</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>分类</th><th>积分公式（结果全部加 + C）</th><th>速记要点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>幂指对（5个）</b></td>
+            <td>
+              <span class="m">∫ 0 d<i>x</i> = <i>C</i></span>；　<span class="m">∫ <i>k</i> d<i>x</i> = <i>kx</i> + <i>C</i></span>；　<span class="m">∫ <i>x</i><sup><i>μ</i></sup> d<i>x</i> = <span class="mask"><span class="frac"><span class="num"><i>x</i><sup><i>μ</i>+1</sup></span><span class="den"><i>μ</i>+1</span></span> + <i>C</i></span></span>（<span class="m"><i>μ</i> ≠ −1</span>）<br>
+              <span class="m">∫ <span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span> d<i>x</i> = <span class="mask">ln|<i>x</i>| + <i>C</i></span></span>；　<span class="m">∫ <i>e</i><sup><i>x</i></sup> d<i>x</i> = <i>e</i><sup><i>x</i></sup> + <i>C</i></span>；　<span class="m">∫ <i>a</i><sup><i>x</i></sup> d<i>x</i> = <span class="mask"><span class="frac"><span class="num"><i>a</i><sup><i>x</i></sup></span><span class="den">ln <i>a</i></span></span> + <i>C</i></span></span>
+            </td>
+            <td>求导乘 <span class="m">ln <i>a</i></span>，<br>积分<b>除</b> <span class="m">ln <i>a</i></span></td>
+          </tr>
+          <tr>
+            <td><b>三角逆推（6个）</b></td>
+            <td>
+              <span class="m">∫ cos <i>x</i> d<i>x</i> = <span class="mask">sin <i>x</i> + <i>C</i></span></span>；　<span class="m">∫ sin <i>x</i> d<i>x</i> = <span class="mask">−cos <i>x</i> + <i>C</i></span></span><br>
+              <span class="m">∫ sec<sup>2</sup><i>x</i> d<i>x</i> = <span class="mask">tan <i>x</i> + <i>C</i></span></span>；　<span class="m">∫ csc<sup>2</sup><i>x</i> d<i>x</i> = <span class="mask">−cot <i>x</i> + <i>C</i></span></span><br>
+              <span class="m">∫ sec <i>x</i> tan <i>x</i> d<i>x</i> = <span class="mask">sec <i>x</i> + <i>C</i></span></span>；　<span class="m">∫ csc <i>x</i> cot <i>x</i> d<i>x</i> = <span class="mask">−csc <i>x</i> + <i>C</i></span></span>
+            </td>
+            <td>积分结果带 <b>co</b> 的<br>前面都有负号！</td>
+          </tr>
+          <tr>
+            <td><b>三角新面孔（4个）</b></td>
+            <td>
+              <span class="m">∫ tan <i>x</i> d<i>x</i> = <span class="mask">−ln|cos <i>x</i>| + <i>C</i></span></span>；　<span class="m">∫ cot <i>x</i> d<i>x</i> = <span class="mask">ln|sin <i>x</i>| + <i>C</i></span></span><br>
+              <span class="m">∫ sec <i>x</i> d<i>x</i> = <span class="mask">ln|sec <i>x</i> + tan <i>x</i>| + <i>C</i></span></span>；　<span class="m">∫ csc <i>x</i> d<i>x</i> = <span class="mask">ln|csc <i>x</i> − cot <i>x</i>| + <i>C</i></span></span>
+            </td>
+            <td>正割加正切，<br>余割减余切</td>
+          </tr>
+          <tr>
+            <td><b>平方和差/根式（5个高频！）</b></td>
+            <td>
+              <span class="m">∫ <span class="frac"><span class="num">1</span><span class="den"><i>a</i><sup>2</sup>+<i>x</i><sup>2</sup></span></span> d<i>x</i> = <span class="mask"><span class="frac"><span class="num">1</span><span class="den"><i>a</i></span></span> arctan <span class="frac"><span class="num"><i>x</i></span><span class="den"><i>a</i></span></span> + <i>C</i></span></span><br>
+              <span class="m">∫ <span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup>2</sup>−<i>a</i><sup>2</sup></span></span> d<i>x</i> = <span class="mask"><span class="frac"><span class="num">1</span><span class="den">2<i>a</i></span></span> ln |<span class="frac"><span class="num"><i>x</i>−<i>a</i></span><span class="den"><i>x</i>+<i>a</i></span></span>| + <i>C</i></span></span>（<i>x</i>在前减在上）<br>
+              <span class="m">∫ <span class="frac"><span class="num">1</span><span class="den"><i>a</i><sup>2</sup>−<i>x</i><sup>2</sup></span></span> d<i>x</i> = <span class="mask"><span class="frac"><span class="num">1</span><span class="den">2<i>a</i></span></span> ln |<span class="frac"><span class="num"><i>a</i>+<i>x</i></span><span class="den"><i>a</i>−<i>x</i></span></span>| + <i>C</i></span></span>（<i>a</i>在前加在上）<br>
+              <span class="m">∫ <span class="frac"><span class="num">1</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i><sup>2</sup>−<i>x</i><sup>2</sup></span></span></span></span> d<i>x</i> = <span class="mask">arcsin <span class="frac"><span class="num"><i>x</i></span><span class="den"><i>a</i></span></span> + <i>C</i></span></span>（<b>前面没 1/<i>a</i>！</b>）<br>
+              <span class="m">∫ <span class="frac"><span class="num">1</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i><sup>2</sup>±<i>a</i><sup>2</sup></span></span></span></span> d<i>x</i> = <span class="mask">ln |<i>x</i> + <span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i><sup>2</sup>±<i>a</i><sup>2</sup></span></span>| + <i>C</i></span></span>
+            </td>
+            <td>死磕必背！<br>几乎年年考</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.2 不定积分三大核心方法</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1. 凑微分（第一类换元）常用 10 对</h4>
+          <ul>
+            <li><span class="m">d<i>x</i> = <span class="frac"><span class="num">1</span><span class="den"><i>a</i></span></span> d(<i>ax</i>+<i>b</i>)</span>；　<span class="m"><i>x</i> d<i>x</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> d(<i>x</i><sup>2</sup>)</span></li>
+            <li><span class="m"><span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span> d<i>x</i> = d(ln <i>x</i>)</span>；　<span class="m"><span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup>2</sup></span></span> d<i>x</i> = −d(<span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>)</span></li>
+            <li><span class="m"><span class="frac"><span class="num">1</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i></span></span></span></span> d<i>x</i> = 2 d(<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i></span></span>)</span>；　<span class="m"><i>e</i><sup><i>ax</i></sup> d<i>x</i> = <span class="frac"><span class="num">1</span><span class="den"><i>a</i></span></span> d(<i>e</i><sup><i>ax</i></sup>)</span></li>
+            <li><span class="m">cos <i>x</i> d<i>x</i> = d(sin <i>x</i>)</span>；　<span class="m">sin <i>x</i> d<i>x</i> = −d(cos <i>x</i>)</span></li>
+            <li><span class="m">sec<sup>2</sup><i>x</i> d<i>x</i> = d(tan <i>x</i>)</span>；　<span class="m"><span class="frac"><span class="num">1</span><span class="den">1+<i>x</i><sup>2</sup></span></span> d<i>x</i> = d(arctan <i>x</i>)</span></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>2. 第二类换元 &amp; 3. 分部积分</h4>
+          <ul>
+            <li><span class="m"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i><sup>2</sup>−<i>x</i><sup>2</sup></span></span> ⇒ <i>x</i> = <i>a</i> sin <i>t</i></span>；　<span class="m"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i><sup>2</sup>+<i>x</i><sup>2</sup></span></span> ⇒ <i>x</i> = <i>a</i> tan <i>t</i></span></li>
+            <li><span class="m"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i><sup>2</sup>−<i>a</i><sup>2</sup></span></span> ⇒ <i>x</i> = <i>a</i> sec <i>t</i></span>；　<span class="m"><sup><i>n</i></sup><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>ax</i>+<i>b</i></span></span> ⇒ <i>t</i> = <sup><i>n</i></sup><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>ax</i>+<i>b</i></span></span></span></li>
+            <li><b>分部积分</b>：<span class="m">∫ <i>u</i> d<i>v</i> = <i>uv</i> − ∫ <i>v</i> d<i>u</i></span></li>
+            <li><b>口诀：<span class="mask">“反对幂指三”</span></b>（反三角、对数、幂、指、三角；排前面的作 <span class="m"><i>u</i></span>，排后面的凑进 <span class="m">d<i>v</i></span>）</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3.3 定积分核心公式、反常积分与几何应用</h3>
+      <ul>
+        <li><b>牛顿-莱布尼茨 &amp; 中值定理</b>：<span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <i>f</i>(<i>x</i>) d<i>x</i> = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>)</span>；中值定理 <span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <i>f</i>(<i>x</i>) d<i>x</i> = <i>f</i>(<i>ξ</i>)(<i>b</i> − <i>a</i>)</span>。</li>
+        <li><b>变上限积分求导（必考）</b>：<span class="m"><span class="frac"><span class="num">d</span><span class="den">d<i>x</i></span></span> <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>ψ</i>(<i>x</i>)</span><span><i>φ</i>(<i>x</i>)</span></span></span> <i>f</i>(<i>t</i>) d<i>t</i> = <span class="mask"><i>f</i>(<i>ψ</i>(<i>x</i>))·<i>ψ</i>'(<i>x</i>) − <i>f</i>(<i>φ</i>(<i>x</i>))·<i>φ</i>'(<i>x</i>)</span></span>（代入上限乘上导 − 代入下限乘下导）。</li>
+        <li><b>对称区间 &amp; 区间再现</b>：<span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>a</i></span><span>−<i>a</i></span></span></span> <i>f</i>(<i>x</i>) d<i>x</i></span> <b>“奇零偶倍”</b>；半圆 <span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>a</i></span><span>−<i>a</i></span></span></span> <span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i><sup>2</sup>−<i>x</i><sup>2</sup></span></span> d<i>x</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>π<i>a</i><sup>2</sup></span>；区间再现 <span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <i>f</i>(<i>x</i>) d<i>x</i> = <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <i>f</i>(<i>a</i>+<i>b</i>−<i>x</i>) d<i>x</i></span>；常用 <span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span>π</span><span>0</span></span></span> <i>x f</i>(sin <i>x</i>) d<i>x</i> = <span class="frac"><span class="num">π</span><span class="den">2</span></span> <span class="big-op"><span class="sym">∫</span><span class="lims"><span>π</span><span>0</span></span></span> <i>f</i>(sin <i>x</i>) d<i>x</i></span>。</li>
+        <li><b>华里士（点火）公式</b>：<span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span>π/2</span><span>0</span></span></span> sin<sup><i>n</i></sup><i>x</i> d<i>x</i> = <span class="big-op"><span class="sym">∫</span><span class="lims"><span>π/2</span><span>0</span></span></span> cos<sup><i>n</i></sup><i>x</i> d<i>x</i> = <span class="frac"><span class="num"><i>n</i>−1</span><span class="den"><i>n</i></span></span>·<span class="frac"><span class="num"><i>n</i>−3</span><span class="den"><i>n</i>−2</span></span>···</span>（偶乘 <span class="m">π/2</span>，奇乘 <span class="m">1</span>）。</li>
+        <li><b>反常 <i>p</i>-积分敛散性</b>：<span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span>+∞</span><span>1</span></span></span> <span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup><i>p</i></sup></span></span> d<i>x</i></span>（<span class="mask"><i>p</i> &gt; 1 收敛</span>）；<span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span>1</span><span>0</span></span></span> <span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup><i>p</i></sup></span></span> d<i>x</i></span>（<span class="mask"><i>p</i> &lt; 1 收敛</span>）。口诀：<b>“大无穷要 <i>p</i>&gt;1，小零点要 <i>p</i>&lt;1”</b>。</li>
+        <li><b>几何应用</b>：面积 <span class="m"><i>S</i> = <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> |<i>y</i><sub>上</sub> − <i>y</i><sub>下</sub>| d<i>x</i></span>；绕 <span class="m"><i>x</i></span> 轴体积 <span class="m mask"><i>V</i><sub><i>x</i></sub> = π <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <i>y</i><sup>2</sup> d<i>x</i></span>；绕 <span class="m"><i>y</i></span> 轴 <span class="m mask"><i>V</i><sub><i>y</i></sub> = π <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>d</i></span><span><i>c</i></span></span></span> <i>x</i><sup>2</sup> d<i>y</i> = 2π <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <i>x</i>|<i>y</i>| d<i>x</i></span>；弧长（拓展）<span class="m"><i>s</i> = <span class="big-op"><span class="sym">∫</span><span class="lims"><span><i>b</i></span><span><i>a</i></span></span></span> <span class="sqrt"><span class="rad">√</span><span class="rad-body">1 + (<i>y</i>')<sup>2</sup></span></span> d<i>x</i></span>。</li>
+      </ul>
+    </section>
+
+    <!-- 模块四 -->
+    <section id="m4" class="module">
+      <div class="module-header">
+        <h2>模块四：常微分方程</h2>
+        <span class="badge badge-easy">考频 ★★★ 套路最死，必拿满分</span>
+      </div>
+
+      <h3>4.1 一阶微分方程全类型</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>类型</th><th>标准形式</th><th>解法 / 万能公式</th></tr></thead>
+        <tbody>
+          <tr><td><b>可分离变量</b></td><td><span class="m"><i>g</i>(<i>y</i>) d<i>y</i> = <i>f</i>(<i>x</i>) d<i>x</i></span></td><td>变量分居两边，直接积分</td></tr>
+          <tr><td><b>齐次方程</b></td><td><span class="m"><span class="frac"><span class="num">d<i>y</i></span><span class="den">d<i>x</i></span></span> = <i>φ</i>(<span class="frac"><span class="num"><i>y</i></span><span class="den"><i>x</i></span></span>)</span></td><td>令 <span class="m"><i>u</i> = <i>y</i>/<i>x</i></span>，代入 <span class="m"><i>y</i>' = <i>u</i> + <i>x</i>·d<i>u</i>/d<i>x</i></span></td></tr>
+          <tr><td><b>一阶线性（核心）</b></td><td><span class="m"><i>y</i>' + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)</span></td><td><span class="m mask"><i>y</i> = <i>e</i><sup>−∫<i>P</i>(<i>x</i>)d<i>x</i></sup> ( ∫ <i>Q</i>(<i>x</i>) <i>e</i><sup>∫<i>P</i>(<i>x</i>)d<i>x</i></sup> d<i>x</i> + <i>C</i> )</span></td></tr>
+          <tr><td><b>伯努利方程（拓展）</b></td><td><span class="m"><i>y</i>' + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)<i>y</i><sup><i>n</i></sup></span></td><td>同除 <span class="m"><i>y</i><sup><i>n</i></sup></span>，令 <span class="m"><i>z</i> = <i>y</i><sup>1−<i>n</i></sup></span> 化为一阶线性</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>4.2 可降阶二阶 &amp; 二阶常系数线性微分方程</h3>
+      <ul>
+        <li><b>可降阶二阶</b>：<span class="m"><i>y</i>'' = <i>f</i>(<i>x</i>)</span> 连积两次；<span class="m"><i>y</i>'' = <i>f</i>(<i>x</i>, <i>y</i>')</span> 令 <span class="m"><i>p</i> = <i>y</i>', <i>y</i>'' = <i>p</i>'</span>；<span class="m"><i>y</i>'' = <i>f</i>(<i>y</i>, <i>y</i>')</span> 令 <span class="m"><i>p</i> = <i>y</i>', <i>y</i>'' = <i>p</i>·d<i>p</i>/d<i>y</i></span>。</li>
+        <li><b>二阶常系数齐次 <span class="m"><i>y</i>'' + <i>py</i>' + <i>qy</i> = 0</span></b>（特征方程 <span class="m"><i>r</i><sup>2</sup> + <i>pr</i> + <i>q</i> = 0</span>，<span class="m">Δ = <i>p</i><sup>2</sup> − 4<i>q</i></span>）：
+          <ul>
+            <li><b>Δ &gt; 0（两不等实根 <span class="m"><i>r</i><sub>1</sub>, <i>r</i><sub>2</sub></span>）</b>：<span class="m mask"><i>y</i> = <i>C</i><sub>1</sub><i>e</i><sup><i>r</i><sub>1</sub><i>x</i></sup> + <i>C</i><sub>2</sub><i>e</i><sup><i>r</i><sub>2</sub><i>x</i></sup></span></li>
+            <li><b>Δ = 0（重根 <span class="m"><i>r</i></span>）</b>：<span class="m mask"><i>y</i> = (<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub><i>x</i>)<i>e</i><sup><i>rx</i></sup></span></li>
+            <li><b>Δ &lt; 0（共轭复根 <span class="m"><i>α</i> ± <i>βi</i></span>）</b>：<span class="m mask"><i>y</i> = <i>e</i><sup><i>αx</i></sup>(<i>C</i><sub>1</sub> cos <i>βx</i> + <i>C</i><sub>2</sub> sin <i>βx</i>)</span></li>
+          </ul>
+        </li>
+        <li><b>二阶常系数非齐次 <span class="m"><i>y</i>'' + <i>py</i>' + <i>qy</i> = <i>f</i>(<i>x</i>)</span></b>（通解 = 齐通 + 特解；自由项为两项之和时可用叠加原理分别求特解相加）：
+          <ul>
+            <li><b>型 I</b>：<span class="m"><i>f</i>(<i>x</i>) = <i>P</i><sub><i>m</i></sub>(<i>x</i>)<i>e</i><sup><i>λx</i></sup></span> ⇒ 设 <span class="m mask"><i>y</i>* = <i>x</i><sup><i>k</i></sup> <i>Q</i><sub><i>m</i></sub>(<i>x</i>) <i>e</i><sup><i>λx</i></sup></span>（<span class="m"><i>k</i> = 0, 1, 2</span> 为 <span class="m"><i>λ</i></span> 作为特征根的重数）。</li>
+            <li><b>型 II</b>：<span class="m"><i>f</i>(<i>x</i>) = <i>e</i><sup><i>αx</i></sup>[<i>P</i><sub><i>l</i></sub>cos <i>βx</i> + <i>P</i><sub><i>n</i></sub>sin <i>βx</i>]</span> ⇒ 设 <span class="m"><i>y</i>* = <i>x</i><sup><i>k</i></sup><i>e</i><sup><i>αx</i></sup>[<i>R</i><sub><i>m</i></sub><sup>(1)</sup>cos <i>βx</i> + <i>R</i><sub><i>m</i></sub><sup>(2)</sup>sin <i>βx</i>]</span>（<span class="m"><i>m</i>=max(<i>l</i>,<i>n</i>)</span>；<span class="m"><i>α</i>±<i>βi</i></span> 非根 <span class="m"><i>k</i>=0</span>，是根 <span class="m"><i>k</i>=1</span>）。</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 模块五 -->
+    <section id="m5" class="module">
+      <div class="module-header">
+        <h2>模块五：向量代数与空间解析几何</h2>
+        <span class="badge badge-mid">考频 ★★ 公式直观</span>
+      </div>
+
+      <h3>5.1 向量基础与点积 / 叉积对比</h3>
+      <ul>
+        <li>两点距离 <span class="m">|<i>AB</i>| = <span class="sqrt"><span class="rad">√</span><span class="rad-body">(<i>x</i><sub>2</sub>−<i>x</i><sub>1</sub>)<sup>2</sup>+(<i>y</i><sub>2</sub>−<i>y</i><sub>1</sub>)<sup>2</sup>+(<i>z</i><sub>2</sub>−<i>z</i><sub>1</sub>)<sup>2</sup></span></span></span>；单位向量 <span class="m"><span class="vec">e</span><sub><i>a</i></sub> = <span class="vec">a</span>/|<span class="vec">a</span>|</span>；方向余弦 <span class="m">cos<sup>2</sup><i>α</i>+cos<sup>2</sup><i>β</i>+cos<sup>2</sup><i>γ</i> = 1</span>；投影 <span class="m">Prj<sub><span class="vec">a</span></sub><span class="vec">b</span> = (<span class="vec">a</span>·<span class="vec">b</span>)/|<span class="vec">a</span>|</span>。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>运算</th><th>计算公式与结果类型</th><th>几何意义 &amp; 核心判定</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>点积（数量积）</b></td>
+            <td><span class="m"><span class="vec">a</span> · <span class="vec">b</span> = |<span class="vec">a</span>||<span class="vec">b</span>| cos <i>θ</i> = <i>a</i><sub><i>x</i></sub><i>b</i><sub><i>x</i></sub> + <i>a</i><sub><i>y</i></sub><i>b</i><sub><i>y</i></sub> + <i>a</i><sub><i>z</i></sub><i>b</i><sub><i>z</i></sub></span>（<b>数</b>）</td>
+            <td>夹角 <span class="m">cos <i>θ</i> = <span class="frac"><span class="num"><span class="vec">a</span>·<span class="vec">b</span></span><span class="den">|<span class="vec">a</span>||<span class="vec">b</span>|</span></span></span>；<b>垂直 ⇔ <span class="m mask"><span class="vec">a</span>·<span class="vec">b</span> = 0</span></b></td>
+          </tr>
+          <tr>
+            <td><b>叉积（向量积）</b></td>
+            <td><span class="m"><span class="vec">a</span> × <span class="vec">b</span> = <span class="det cols-3"><span><b>i</b></span><span><b>j</b></span><span><b>k</b></span><span><i>a</i><sub><i>x</i></sub></span><span><i>a</i><sub><i>y</i></sub></span><span><i>a</i><sub><i>z</i></sub></span><span><i>b</i><sub><i>x</i></sub></span><span><i>b</i><sub><i>y</i></sub></span><span><i>b</i><sub><i>z</i></sub></span></span></span>（<b>向量</b>，同时垂直两向量）</td>
+            <td>平行四边形面积 <span class="m">|<span class="vec">a</span>×<span class="vec">b</span>| = |<span class="vec">a</span>||<span class="vec">b</span>| sin <i>θ</i></span><br><b>平行 ⇔ <span class="m mask"><span class="frac"><span class="num"><i>a</i><sub><i>x</i></sub></span><span class="den"><i>b</i><sub><i>x</i></sub></span></span> = <span class="frac"><span class="num"><i>a</i><sub><i>y</i></sub></span><span class="den"><i>b</i><sub><i>y</i></sub></span></span> = <span class="frac"><span class="num"><i>a</i><sub><i>z</i></sub></span><span class="den"><i>b</i><sub><i>z</i></sub></span></span></span></b></td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3>5.2 平面、直线方程与常见空间曲面</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>平面方程（抓法向量 <span class="m"><span class="vec">n</span> = (<i>A</i>, <i>B</i>, <i>C</i>)</span>）</h4>
+          <ul>
+            <li>点法式：<span class="m"><i>A</i>(<i>x</i>−<i>x</i><sub>0</sub>)+<i>B</i>(<i>y</i>−<i>y</i><sub>0</sub>)+<i>C</i>(<i>z</i>−<i>z</i><sub>0</sub>) = 0</span></li>
+            <li>一般式：<span class="m"><i>Ax</i>+<i>By</i>+<i>Cz</i>+<i>D</i> = 0</span>；截距式：<span class="m"><span class="frac"><span class="num"><i>x</i></span><span class="den"><i>a</i></span></span>+<span class="frac"><span class="num"><i>y</i></span><span class="den"><i>b</i></span></span>+<span class="frac"><span class="num"><i>z</i></span><span class="den"><i>c</i></span></span> = 1</span></li>
+            <li>点到面距离：<span class="m mask"><i>d</i> = <span class="frac"><span class="num">|<i>Ax</i><sub>0</sub>+<i>By</i><sub>0</sub>+<i>Cz</i><sub>0</sub>+<i>D</i>|</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>A</i><sup>2</sup>+<i>B</i><sup>2</sup>+<i>C</i><sup>2</sup></span></span></span></span></span></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>直线方程（抓方向向量 <span class="m"><span class="vec">s</span> = (<i>m</i>, <i>n</i>, <i>p</i>)</span>）</h4>
+          <ul>
+            <li>对称式：<span class="m"><span class="frac"><span class="num"><i>x</i>−<i>x</i><sub>0</sub></span><span class="den"><i>m</i></span></span> = <span class="frac"><span class="num"><i>y</i>−<i>y</i><sub>0</sub></span><span class="den"><i>n</i></span></span> = <span class="frac"><span class="num"><i>z</i>−<i>z</i><sub>0</sub></span><span class="den"><i>p</i></span></span></span></li>
+            <li>参数式：<span class="m"><i>x</i>=<i>x</i><sub>0</sub>+<i>mt</i>, <i>y</i>=<i>y</i><sub>0</sub>+<i>nt</i>, <i>z</i>=<i>z</i><sub>0</sub>+<i>pt</i></span></li>
+            <li>两平面交线：<span class="m mask"><span class="vec">s</span> = <span class="vec">n</span><sub>1</sub> × <span class="vec">n</span><sub>2</sub></span>；线面夹角 <span class="m">sin <i>φ</i> = <span class="frac"><span class="num">|<span class="vec">s</span>·<span class="vec">n</span>|</span><span class="den">|<span class="vec">s</span>||<span class="vec">n</span>|</span></span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-mnem">
+        🗣️ <b>位置关系口诀</b>：<b>“同类同算，异类反算”</b>（面面/线线：垂直点积0、平行成比例；线面：<b>垂直成比例、平行点积0</b>）。<br>
+        • <b>常见曲面秒认</b>：球面 <span class="m"><i>x</i><sup>2</sup>+<i>y</i><sup>2</sup>+<i>z</i><sup>2</sup>=<i>R</i><sup>2</sup></span>；圆柱面 <span class="m"><i>x</i><sup>2</sup>+<i>y</i><sup>2</sup>=<i>R</i><sup>2</sup></span>（缺谁平行谁的轴）；旋转抛物面 <span class="m"><i>z</i>=<i>x</i><sup>2</sup>+<i>y</i><sup>2</sup></span>；圆锥面 <span class="m"><i>z</i>=<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>x</i><sup>2</sup>+<i>y</i><sup>2</sup></span></span></span>。
+      </div>
+    </section>
+
+    <!-- 模块六 -->
+    <section id="m6" class="module">
+      <div class="module-header">
+        <h2>模块六：多元函数微积分</h2>
+        <span class="badge badge-mid">考频 ★★ 极值与二重积分必考</span>
+      </div>
+
+      <h3>6.1 偏导数、全微分、隐函数与极值</h3>
+      <ul>
+        <li><b>概念关系链</b>：一阶偏导连续 ⇒ 可微 ⇒ 连续且偏导存在（偏导存在与连续互推不出）。</li>
+        <li><b>全微分</b>：<span class="m">d<i>z</i> = <span class="frac"><span class="num">∂<i>z</i></span><span class="den">∂<i>x</i></span></span> d<i>x</i> + <span class="frac"><span class="num">∂<i>z</i></span><span class="den">∂<i>y</i></span></span> d<i>y</i></span>；混合偏导连续时 <span class="m"><i>f</i><sub><i>xy</i></sub> = <i>f</i><sub><i>yx</i></sub></span>；复合求导口诀：<b>“连线相乘，分叉相加”</b>。</li>
+        <li><b>隐函数求导</b>（<span class="m"><i>F</i>(<i>x</i>,<i>y</i>,<i>z</i>) = 0</span>）：<span class="m mask"><span class="frac"><span class="num">∂<i>z</i></span><span class="den">∂<i>x</i></span></span> = −<span class="frac"><span class="num"><i>F</i><sub><i>x</i></sub></span><span class="den"><i>F</i><sub><i>z</i></sub></span></span></span>，　<span class="m mask"><span class="frac"><span class="num">∂<i>z</i></span><span class="den">∂<i>y</i></span></span> = −<span class="frac"><span class="num"><i>F</i><sub><i>y</i></sub></span><span class="den"><i>F</i><sub><i>z</i></sub></span></span></span>（⚠️ <b>别漏负号</b>）。</li>
+        <li><b>曲面切平面法向量</b>：<span class="m"><span class="vec">n</span> = (<i>F</i><sub><i>x</i></sub>, <i>F</i><sub><i>y</i></sub>, <i>F</i><sub><i>z</i></sub>)</span>（若 <span class="m"><i>z</i> = <i>f</i>(<i>x</i>,<i>y</i>)</span> 则 <span class="m"><span class="vec">n</span> = (<i>f</i><sub><i>x</i></sub>, <i>f</i><sub><i>y</i></sub>, −1)</span>）。</li>
+        <li><b>无条件极值（<i>AC</i> − <i>B</i><sup>2</sup> 判别法）</b>：解 <span class="m"><i>f</i><sub><i>x</i></sub>=0, <i>f</i><sub><i>y</i></sub>=0</span> 找驻点 → 算 <span class="m"><i>A</i>=<i>f</i><sub><i>xx</i></sub>, <i>B</i>=<i>f</i><sub><i>xy</i></sub>, <i>C</i>=<i>f</i><sub><i>yy</i></sub></span> → <span class="mask"><span class="m"><i>AC</i>−<i>B</i><sup>2</sup> &gt; 0</span> 有极值（<span class="m"><i>A</i>&gt;0</span> 极小，<span class="m"><i>A</i>&lt;0</span> 极大）；<span class="m">&lt;0</span> 无极值；<span class="m">=0</span> 失效</span>。</li>
+        <li><b>条件极值（拉格朗日乘数法）</b>：构造 <span class="m"><i>L</i>(<i>x</i>,<i>y</i>,<i>λ</i>) = <i>f</i>(<i>x</i>,<i>y</i>) + <i>λφ</i>(<i>x</i>,<i>y</i>)</span>，令 <span class="m"><i>L</i><sub><i>x</i></sub>=<i>L</i><sub><i>y</i></sub>=<i>L</i><sub><i>λ</i></sub>=0</span>。</li>
+      </ul>
+
+      <h3>6.2 二重积分与极坐标高频圆域</h3>
+      <ul>
+        <li><b>直角坐标口诀</b>：<b>“后积先定限（常数），限内画条线，先交写下限，后交写上限。”</b>（交换次序必先画图！）</li>
+        <li><b>极坐标公式</b>：<span class="m"><i>x</i> = <i>r</i> cos <i>θ</i>, <i>y</i> = <i>r</i> sin <i>θ</i>, <i>x</i><sup>2</sup>+<i>y</i><sup>2</sup> = <i>r</i><sup>2</sup></span>，<span class="m mask"><b>d<i>x</i> d<i>y</i> = <i>r</i> d<i>r</i> d<i>θ</i></b></span>（⚠️ <b>必乘 <i>r</i></b>）。</li>
+        <li><b>三大高频圆域极坐标转化（必背！）</b>：
+          <ul>
+            <li>圆心在原点 <span class="m"><i>x</i><sup>2</sup>+<i>y</i><sup>2</sup> ≤ <i>R</i><sup>2</sup></span> ⇒ <span class="m mask">0 ≤ <i>r</i> ≤ <i>R</i>, 0 ≤ <i>θ</i> ≤ 2π</span></li>
+            <li>圆心在 <i>x</i> 正半轴 <span class="m"><i>x</i><sup>2</sup>+<i>y</i><sup>2</sup> ≤ 2<i>ax</i></span> ⇒ <span class="m mask">0 ≤ <i>r</i> ≤ 2<i>a</i> cos <i>θ</i>, −π/2 ≤ <i>θ</i> ≤ π/2</span></li>
+            <li>圆心在 <i>y</i> 正半轴 <span class="m"><i>x</i><sup>2</sup>+<i>y</i><sup>2</sup> ≤ 2<i>ay</i></span> ⇒ <span class="m mask">0 ≤ <i>r</i> ≤ 2<i>a</i> sin <i>θ</i>, 0 ≤ <i>θ</i> ≤ π</span></li>
+          </ul>
+        </li>
+        <li><b>对称性</b>：关于 <span class="m"><i>y</i></span> 轴对称看 <span class="m"><i>x</i></span> 的奇偶性；关于 <span class="m"><i>x</i></span> 轴对称看 <span class="m"><i>y</i></span> 的奇偶性（奇零偶倍）。</li>
+      </ul>
+    </section>
+
+    <!-- 模块七 -->
+    <section id="m7" class="module">
+      <div class="module-header">
+        <h2>模块七：无穷级数</h2>
+        <span class="badge badge-mid">考频 ★★ 敛散性与收敛域</span>
+      </div>
+
+      <h3>7.1 常数项级数判别流程</h3>
+      <ol>
+        <li><b>必要条件（秒杀发散）</b>：只要 <span class="m">lim<sub><i>n</i>→∞</sub> <i>u</i><sub><i>n</i></sub> ≠ 0</span>，<b>直接判发散</b>！去掉或增加有限项不改变敛散性。</li>
+        <li><b>两大基准标尺</b>：
+          <ul>
+            <li><b>几何级数</b> <span class="m">∑<sub><i>n</i>=0</sub><sup>∞</sup> <i>aq</i><sup><i>n</i></sup></span>：<span class="mask"><span class="m">|<i>q</i>| &lt; 1</span> 收敛（和 <span class="m"><span class="frac"><span class="num"><i>a</i></span><span class="den">1−<i>q</i></span></span></span>），<span class="m">|<i>q</i>| ≥ 1</span> 发散</span>。</li>
+            <li><b><i>p</i>-级数</b> <span class="m">∑<sub><i>n</i>=1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den"><i>n</i><sup><i>p</i></sup></span></span></span>：<span class="mask"><span class="m"><i>p</i> &gt; 1</span> 收敛，<span class="m"><i>p</i> ≤ 1</span> 发散</span>（调和级数 <span class="m">∑ 1/<i>n</i></span> 发散！）。</li>
+          </ul>
+        </li>
+        <li><b>正项级数判别法</b>：见 <span class="m"><i>n</i>!, <i>a</i><sup><i>n</i></sup></span> 用<b>比值法</b> <span class="m"><i>ρ</i> = lim <i>u</i><sub><i>n</i>+1</sub>/<i>u</i><sub><i>n</i></sub></span>；见整体 <span class="m">(···)<sup><i>n</i></sup></span> 用<b>根值法</b> <span class="m"><i>ρ</i> = lim <sup><i>n</i></sup>√<i>u</i><sub><i>n</i></sub></span>（<span class="m"><i>ρ</i>&lt;1</span> 收，<span class="m">&gt;1</span> 发）；见分式/等价无穷小用<b>比较法极限形式</b>（<span class="m">lim <i>u</i><sub><i>n</i></sub>/<i>v</i><sub><i>n</i></sub> = <i>l</i> ∈ (0, +∞)</span> ⇒ 同敛散）。</li>
+        <li><b>交错级数</b>：莱布尼茨判别法（<span class="m"><i>u</i><sub><i>n</i></sub></span> 单调递减且趋于 0 ⇒ 收敛）。加绝对值收敛叫<b>绝对收敛</b>，否则原级数收敛叫<b>条件收敛</b>。</li>
+      </ol>
+
+      <h3>7.2 幂级数收敛域三步法 &amp; 8 个必背麦克劳林展开式</h3>
+      <div class="box box-tip">
+        📌 <b>求收敛域三步法</b>：① 求收敛半径 <span class="m"><i>R</i> = 1 / lim |<i>a</i><sub><i>n</i>+1</sub>/<i>a</i><sub><i>n</i></sub>|</span>（缺项时直接对通项用 <span class="m">lim |<i>u</i><sub><i>n</i>+1</sub>(<i>x</i>)/<i>u</i><sub><i>n</i></sub>(<i>x</i>)| &lt; 1</span>）；② 写收敛区间；③ <b>单独代入左右端点检验敛散性</b>！幂级数在收敛区间内可逐项求导/积分，收敛半径不变。
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>函数</th><th>麦克劳林展开式（必背）</th><th>收敛区间</th></tr></thead>
+        <tbody>
+          <tr><td><span class="m"><span class="frac"><span class="num">1</span><span class="den">1−<i>x</i></span></span></span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=0</span></span></span> <i>x</i><sup><i>n</i></sup> = 1 + <i>x</i> + <i>x</i><sup>2</sup> + ···</span></td><td><span class="m">(−1, 1)</span></td></tr>
+          <tr><td><span class="m"><span class="frac"><span class="num">1</span><span class="den">1+<i>x</i></span></span></span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=0</span></span></span> (−1)<sup><i>n</i></sup><i>x</i><sup><i>n</i></sup> = 1 − <i>x</i> + <i>x</i><sup>2</sup> − ···</span></td><td><span class="m">(−1, 1)</span></td></tr>
+          <tr><td><span class="m"><i>e</i><sup><i>x</i></sup></span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=0</span></span></span> <span class="frac"><span class="num"><i>x</i><sup><i>n</i></sup></span><span class="den"><i>n</i>!</span></span> = 1 + <i>x</i> + <span class="frac"><span class="num"><i>x</i><sup>2</sup></span><span class="den">2!</span></span> + ···</span></td><td><span class="m">(−∞, +∞)</span></td></tr>
+          <tr><td><span class="m">sin <i>x</i></span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=0</span></span></span> (−1)<sup><i>n</i></sup><span class="frac"><span class="num"><i>x</i><sup>2<i>n</i>+1</sup></span><span class="den">(2<i>n</i>+1)!</span></span></span>（奇次幂）</td><td><span class="m">(−∞, +∞)</span></td></tr>
+          <tr><td><span class="m">cos <i>x</i></span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=0</span></span></span> (−1)<sup><i>n</i></sup><span class="frac"><span class="num"><i>x</i><sup>2<i>n</i></sup></span><span class="den">(2<i>n</i>)!</span></span></span>（偶次幂）</td><td><span class="m">(−∞, +∞)</span></td></tr>
+          <tr><td><span class="m">ln(1+<i>x</i>)</span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=1</span></span></span> (−1)<sup><i>n</i>−1</sup><span class="frac"><span class="num"><i>x</i><sup><i>n</i></sup></span><span class="den"><i>n</i></span></span></span></td><td><span class="m">(−1, 1]</span></td></tr>
+          <tr><td><span class="m">arctan <i>x</i></span></td><td><span class="m mask"><span class="big-op"><span class="sym">∑</span><span class="lims"><span>∞</span><span><i>n</i>=0</span></span></span> (−1)<sup><i>n</i></sup><span class="frac"><span class="num"><i>x</i><sup>2<i>n</i>+1</sup></span><span class="den">2<i>n</i>+1</span></span></span></td><td><span class="m">[−1, 1]</span></td></tr>
+          <tr><td><span class="m">(1+<i>x</i>)<sup><i>α</i></sup></span></td><td><span class="m mask">1 + <i>αx</i> + <span class="frac"><span class="num"><i>α</i>(<i>α</i>−1)</span><span class="den">2!</span></span><i>x</i><sup>2</sup> + ···</span></td><td><span class="m">(−1, 1)</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 模块八 -->
+    <section id="m8" class="module">
+      <div class="module-header">
+        <h2>模块八：线性代数（约占 20%）</h2>
+        <span class="badge badge-easy">考频 ★★★ 性价比最高</span>
+      </div>
+
+      <h3>8.1 行列式与矩阵必背公式</h3>
+      <div class="box box-mnem">
+        🗣️ <b>行列式性质口诀</b>：<b>“转置不变，互换变号，公因提一行，倍加值不变，两行成比例值为零。”</b><br>
+        • 展开法则：本行 × 本行代数余子式之和 = <span class="m"><i>D</i></span>；<b>本行 × 异行代数余子式之和 = 0</b>；<span class="m"><i>A</i><sub><i>ij</i></sub> = (−1)<sup><i>i</i>+<i>j</i></sup><i>M</i><sub><i>ij</i></sub></span>。<br>
+        • 副对角线三角行列式 = <span class="m">(−1)<sup><i>n</i>(<i>n</i>−1)/2</sup> ×</span> 副对角线乘积；范德蒙德行列式 = <span class="m">∏<sub>1≤<i>j</i>&lt;<i>i</i>≤<i>n</i></sub> (<i>x</i><sub><i>i</i></sub> − <i>x</i><sub><i>j</i></sub>)</span>。
+      </div>
+      <ul>
+        <li><b>矩阵乘法</b>：左行乘右列（前矩阵列数 = 后矩阵行数）；<b>无交换律</b>（<span class="m"><i>AB</i> ≠ <i>BA</i></span>）、无消去律。</li>
+        <li><b>穿脱原则（倒序！）</b>：<span class="m mask">(<i>AB</i>)<sup>T</sup> = <i>B</i><sup>T</sup><i>A</i><sup>T</sup></span>；　<span class="m mask">(<i>AB</i>)<sup>−1</sup> = <i>B</i><sup>−1</sup><i>A</i><sup>−1</sup></span>；　<span class="m mask">(<i>AB</i>)* = <i>B</i>*<i>A</i>*</span>。</li>
+        <li><b>数乘行列式（头号易错点）</b>：<span class="m"><i>A</i></span> 为 <span class="m"><i>n</i></span> 阶矩阵 ⇒ <span class="m mask"><b>|<i>kA</i>| = <i>k</i><sup><i>n</i></sup>|<i>A</i>|</b></span>；<span class="m">|<i>AB</i>| = |<i>A</i>||<i>B</i>|</span>；<span class="m">|<i>A</i><sup>−1</sup>| = |<i>A</i>|<sup>−1</sup></span>；<span class="m">|<i>A</i><sup>T</sup>| = |<i>A</i>|</span>。</li>
+        <li><b>伴随矩阵三大公式</b>：<span class="m"><i>AA</i>* = <i>A</i>*<i>A</i> = |<i>A</i>|<i>E</i></span>；　<span class="m"><i>A</i><sup>−1</sup> = <span class="frac"><span class="num">1</span><span class="den">|<i>A</i>|</span></span><i>A</i>*</span>；　<span class="m mask">|<i>A</i>*| = |<i>A</i>|<sup><i>n</i>−1</sup></span>。</li>
+        <li><b>矩阵方程（左右乘不能乱！）</b>：<span class="m"><i>AX</i> = <i>B</i> ⇒ <i>X</i> = <i>A</i><sup>−1</sup><i>B</i></span>；　<span class="m"><i>XA</i> = <i>B</i> ⇒ <i>X</i> = <i>BA</i><sup>−1</sup></span>；　<span class="m"><i>AXB</i> = <i>C</i> ⇒ <i>X</i> = <i>A</i><sup>−1</sup><i>CB</i><sup>−1</sup></span>。</li>
+        <li><b>二阶求逆口诀（“主对调，副变号，除以行列式”）</b>：
+          <span class="m"><span class="mat cols-2"><span><i>a</i></span><span><i>b</i></span><span><i>c</i></span><span><i>d</i></span></span><sup>−1</sup> = <span class="mask"><span class="frac"><span class="num">1</span><span class="den"><i>ad</i>−<i>bc</i></span></span> <span class="mat cols-2"><span><i>d</i></span><span>−<i>b</i></span><span>−<i>c</i></span><span><i>a</i></span></span></span></span>
+        </li>
+        <li><b>高阶求逆与求秩</b>：<span class="m">(<i>A</i> | <i>E</i>) → (<i>E</i> | <i>A</i><sup>−1</sup>)</span>（<b>只做行变换</b>）；行阶梯形<b>非零行行数 = 秩 <span class="m"><i>r</i>(<i>A</i>)</span></b>。</li>
+      </ul>
+
+      <h3>8.2 线性方程组解的判定总表（必考大题）</h3>
+      <p>设未知数个数为 <span class="m"><i>n</i></span>，系数矩阵为 <span class="m"><i>A</i></span>，增广矩阵为 <span class="m"><span class="bar"><i>A</i></span> = (<i>A</i> | <i>b</i>)</span>：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>方程组类型</th><th>判定条件</th><th>解的情况与结构</th></tr></thead>
+        <tbody>
+          <tr><td><b>齐次 <span class="m"><i>Ax</i> = 0</span></b></td><td><span class="m"><i>r</i>(<i>A</i>) = <i>n</i></span>（方阵时 <span class="m">|<i>A</i>| ≠ 0</span>）</td><td>只有零解（向量组线性无关）</td></tr>
+          <tr><td><b>齐次 <span class="m"><i>Ax</i> = 0</span></b></td><td><span class="m"><i>r</i>(<i>A</i>) &lt; <i>n</i></span>（方阵时 <span class="m">|<i>A</i>| = 0</span>）</td><td>有非零解，基础解系含 <span class="mask"><b><span class="m"><i>n</i> − <i>r</i>(<i>A</i>)</span></b></span> 个解向量（向量组线性相关）</td></tr>
+          <tr><td><b>非齐次 <span class="m"><i>Ax</i> = <i>b</i></span></b></td><td><span class="m"><i>r</i>(<i>A</i>) &lt; <i>r</i>(<span class="bar"><i>A</i></span>)</span></td><td><b>无解</b></td></tr>
+          <tr><td><b>非齐次 <span class="m"><i>Ax</i> = <i>b</i></span></b></td><td><span class="m"><i>r</i>(<i>A</i>) = <i>r</i>(<span class="bar"><i>A</i></span>) = <i>n</i></span></td><td><b>唯一解</b>（方阵时可用克拉默法则 <span class="m"><i>x</i><sub><i>j</i></sub> = <i>D</i><sub><i>j</i></sub>/<i>D</i></span>）</td></tr>
+          <tr><td><b>非齐次 <span class="m"><i>Ax</i> = <i>b</i></span></b></td><td><span class="m"><i>r</i>(<i>A</i>) = <i>r</i>(<span class="bar"><i>A</i></span>) &lt; <i>n</i></span></td><td><b>无穷多解</b>（通解 = 齐次通解 + 非齐次特解）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 模块九 -->
+    <section id="m9" class="module">
+      <div class="module-header">
+        <h2>模块九：概率论初步（约占 10%）</h2>
+        <span class="badge badge-easy">考频 ★★ 送分模块</span>
+      </div>
+
+      <h3>9.1 排列组合与概率核心公式</h3>
+      <ul>
+        <li><b>排列组合（古典概型必备）</b>：排列 <span class="m"><i>A</i><sub><i>n</i></sub><sup><i>m</i></sup> = <span class="frac"><span class="num"><i>n</i>!</span><span class="den">(<i>n</i>−<i>m</i>)!</span></span></span>（有序）；组合 <span class="m"><i>C</i><sub><i>n</i></sub><sup><i>m</i></sup> = <span class="frac"><span class="num"><i>n</i>!</span><span class="den"><i>m</i>!(<i>n</i>−<i>m</i>)!</span></span></span>（无序）；<span class="m"><i>C</i><sub><i>n</i></sub><sup><i>m</i></sup> = <i>C</i><sub><i>n</i></sub><sup><i>n</i>−<i>m</i></sup></span>；<span class="m"><i>C</i><sub><i>n</i></sub><sup>0</sup> = <i>C</i><sub><i>n</i></sub><sup><i>n</i></sup> = 1</span>。</li>
+        <li><b>德摩根律</b>：<span class="m"><span class="bar"><i>A</i>∪<i>B</i></span> = <span class="bar"><i>A</i></span>∩<span class="bar"><i>B</i></span></span>，<span class="m"><span class="bar"><i>A</i>∩<i>B</i></span> = <span class="bar"><i>A</i></span>∪<span class="bar"><i>B</i></span></span>（长杠变短杠，开口换方向）；<span class="m"><i>P</i>(<span class="bar"><i>A</i></span>) = 1 − <i>P</i>(<i>A</i>)</span>。</li>
+        <li><b>加减法</b>：<span class="m"><i>P</i>(<i>A</i>∪<i>B</i>) = <i>P</i>(<i>A</i>)+<i>P</i>(<i>B</i>)−<i>P</i>(<i>AB</i>)</span>；<span class="m"><i>P</i>(<i>A</i>−<i>B</i>) = <i>P</i>(<i>A</i>)−<i>P</i>(<i>AB</i>)</span>。</li>
+        <li><b>条件概率 &amp; 独立性</b>：<span class="m"><i>P</i>(<i>B</i>|<i>A</i>) = <span class="frac"><span class="num"><i>P</i>(<i>AB</i>)</span><span class="den"><i>P</i>(<i>A</i>)</span></span></span>；<b>独立 ⇔ <span class="m mask"><i>P</i>(<i>AB</i>) = <i>P</i>(<i>A</i>)<i>P</i>(<i>B</i>)</span></b>（互斥是 <span class="m"><i>P</i>(<i>AB</i>)=0</span>，别混淆！）。</li>
+        <li><b>全概率 &amp; 贝叶斯</b>：<span class="m"><i>P</i>(<i>B</i>) = ∑ <i>P</i>(<i>A</i><sub><i>i</i></sub>)<i>P</i>(<i>B</i>|<i>A</i><sub><i>i</i></sub>)</span>；　<span class="m"><i>P</i>(<i>A</i><sub><i>k</i></sub>|<i>B</i>) = <span class="frac"><span class="num"><i>P</i>(<i>A</i><sub><i>k</i></sub>)<i>P</i>(<i>B</i>|<i>A</i><sub><i>k</i></sub>)</span><span class="den"><i>P</i>(<i>B</i>)</span></span></span>。</li>
+        <li><b>归一性与分布函数</b>：离散型 <span class="m">∑ <i>p</i><sub><i>i</i></sub> = 1</span>；连续型 <span class="m"><span class="big-op"><span class="sym">∫</span><span class="lims"><span>+∞</span><span>−∞</span></span></span> <i>f</i>(<i>x</i>) d<i>x</i> = 1</span>；<span class="m"><i>F</i>(<i>x</i>) = <i>P</i>(<i>X</i> ≤ <i>x</i>)</span>，<span class="m"><i>f</i>(<i>x</i>) = <i>F</i> '(<i>x</i>)</span>，<span class="m"><i>P</i>(<i>a</i>&lt;<i>X</i>≤<i>b</i>) = <i>F</i>(<i>b</i>)−<i>F</i>(<i>a</i>)</span>。</li>
+      </ul>
+
+      <h3>9.2 六大常见分布全表（分布律/密度 + 期望 + 方差）</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>分布与记号</th><th>分布律 / 概率密度</th><th>期望 <span class="m"><i>E</i>(<i>X</i>)</span></th><th>方差 <span class="m"><i>D</i>(<i>X</i>)</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>0-1 分布</b> <span class="m"><i>B</i>(1, <i>p</i>)</span></td><td><span class="m"><i>P</i>(<i>X</i>=1)=<i>p</i>, <i>P</i>(<i>X</i>=0)=1−<i>p</i></span></td><td><span class="m mask"><i>p</i></span></td><td><span class="m mask"><i>p</i>(1−<i>p</i>)</span></td></tr>
+          <tr><td><b>二项分布</b> <span class="m"><i>B</i>(<i>n</i>, <i>p</i>)</span></td><td><span class="m mask"><i>P</i>(<i>X</i>=<i>k</i>) = <i>C</i><sub><i>n</i></sub><sup><i>k</i></sup> <i>p</i><sup><i>k</i></sup>(1−<i>p</i>)<sup><i>n</i>−<i>k</i></sup></span></td><td><span class="m mask"><i>np</i></span></td><td><span class="m mask"><i>np</i>(1−<i>p</i>)</span></td></tr>
+          <tr><td><b>泊松分布</b> <span class="m"><i>P</i>(<i>λ</i>)</span></td><td><span class="m mask"><i>P</i>(<i>X</i>=<i>k</i>) = <span class="frac"><span class="num"><i>λ</i><sup><i>k</i></sup></span><span class="den"><i>k</i>!</span></span><i>e</i><sup>−<i>λ</i></sup></span></td><td><span class="m mask"><i>λ</i></span></td><td><span class="m mask"><i>λ</i></span></td></tr>
+          <tr><td><b>均匀分布</b> <span class="m"><i>U</i>(<i>a</i>, <i>b</i>)</span></td><td><span class="m mask"><i>f</i>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den"><i>b</i>−<i>a</i></span></span></span>（<span class="m"><i>a</i>&lt;<i>x</i>&lt;<i>b</i></span>）</td><td><span class="m mask"><span class="frac"><span class="num"><i>a</i>+<i>b</i></span><span class="den">2</span></span></span></td><td><span class="m mask"><span class="frac"><span class="num">(<i>b</i>−<i>a</i>)<sup>2</sup></span><span class="den">12</span></span></span></td></tr>
+          <tr><td><b>指数分布</b> <span class="m"><i>E</i>(<i>λ</i>)</span></td><td><span class="m mask"><i>f</i>(<i>x</i>) = <i>λe</i><sup>−<i>λx</i></sup></span>（<span class="m"><i>x</i>&gt;0</span>）</td><td><span class="m mask"><span class="frac"><span class="num">1</span><span class="den"><i>λ</i></span></span></span></td><td><span class="m mask"><span class="frac"><span class="num">1</span><span class="den"><i>λ</i><sup>2</sup></span></span></span></td></tr>
+          <tr><td><b>正态分布</b> <span class="m"><i>N</i>(<i>μ</i>, <i>σ</i><sup>2</sup>)</span></td><td><span class="m"><i>f</i>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="rad-body">2π</span></span><i>σ</i></span></span> <i>e</i><sup>−(<i>x</i>−<i>μ</i>)<sup>2</sup>/(2<i>σ</i><sup>2</sup>)</sup></span>（标准化 <span class="m"><i>Z</i> = <span class="frac"><span class="num"><i>X</i>−<i>μ</i></span><span class="den"><i>σ</i></span></span></span>）</td><td><span class="m mask"><i>μ</i></span></td><td><span class="m mask"><i>σ</i><sup>2</sup></span></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>9.3 期望与方差核心性质</h3>
+      <div class="box box-formula">
+        <b>方差万能计算式</b>：<span class="m mask"><i>D</i>(<i>X</i>) = <i>E</i>(<i>X</i><sup>2</sup>) − [<i>E</i>(<i>X</i>)]<sup>2</sup></span>
+      </div>
+      <ul>
+        <li><span class="m"><i>E</i>(<i>aX</i>+<i>b</i>) = <i>aE</i>(<i>X</i>)+<i>b</i></span>；　<span class="m"><i>E</i>(<i>X</i>±<i>Y</i>) = <i>E</i>(<i>X</i>)±<i>E</i>(<i>Y</i>)</span>；　协方差 <span class="m">Cov(<i>X</i>,<i>Y</i>) = <i>E</i>(<i>XY</i>)−<i>E</i>(<i>X</i>)<i>E</i>(<i>Y</i>)</span>。</li>
+        <li><span class="m mask"><b><i>D</i>(<i>aX</i>+<i>b</i>) = <i>a</i><sup>2</sup><i>D</i>(<i>X</i>)</b></span>（口诀：<b>常数消失，系数平方！</b>）。</li>
+        <li>若 <span class="m"><i>X</i>, <i>Y</i></span> <b>相互独立</b>：<span class="m"><i>E</i>(<i>XY</i>) = <i>E</i>(<i>X</i>)<i>E</i>(<i>Y</i>)</span>；　<span class="m mask"><b><i>D</i>(<i>X</i> ± <i>Y</i>) = <i>D</i>(<i>X</i>) + <i>D</i>(<i>Y</i>)</b></span>（⚠️ <b>无论加减，方差都相加！</b>）。</li>
+      </ul>
+    </section>
+
+    <!-- 避坑清单 -->
+    <section id="traps" class="module">
+      <div class="module-header">
+        <h2>🚫 考前必看：12 大“丢分重灾区”避坑清单</h2>
+        <span class="badge badge-high">少踩一个坑，多拿 4~8 分</span>
+      </div>
+      <ol>
+        <li><b>sec / csc 别记反</b>：<span class="m">sec <i>x</i> = 1/cos <i>x</i></span>，<span class="m">csc <i>x</i> = 1/sin <i>x</i></span>（首字母相反互为倒数）。</li>
+        <li><b>单侧极限别忘分左右</b>：<span class="m"><i>e</i><sup>1/<i>x</i></sup></span>、<span class="m">arctan(1/<i>x</i>)</span>、<span class="m">|<i>x</i>|/<i>x</i></span> 在 <span class="m"><i>x</i> → 0</span> 时左右极限完全不同。</li>
+        <li><b>等价无穷小</b>：加减法中切忌盲目替换，尤其是替换后同阶项抵消为 0 时。</li>
+        <li><b>洛必达法则</b>：每次求导前必须先检查是否为 <span class="m">0/0</span> 或 <span class="m">∞/∞</span>，不是千万别求导。</li>
+        <li><b>参数方程二阶导</b>：分子对 <span class="m"><i>t</i></span> 求导后，别漏除以 <span class="m"><i>x</i>'(<i>t</i>)</span>。</li>
+        <li><b>不定积分</b>：漏写 <b><span class="m">+ <i>C</i></span></b> 必扣分；换元法最后别忘回代 <span class="m"><i>x</i></span>；<span class="m">∫ 1/<span class="sqrt"><span class="rad">√</span><span class="rad-body"><i>a</i><sup>2</sup>−<i>x</i><sup>2</sup></span></span> d<i>x</i> = arcsin(<i>x</i>/<i>a</i>)+<i>C</i></span> <b>前面没有 <span class="m">1/<i>a</i></span></b>！</li>
+        <li><b>隐函数偏导</b>：公式 <span class="m">−<i>F</i><sub><i>x</i></sub>/<i>F</i><sub><i>z</i></sub></span> 前面的<b>负号</b>千万别丢。</li>
+        <li><b>二重积分极坐标</b>：<span class="m">d<i>x</i> d<i>y</i> = <i>r</i> d<i>r</i> d<i>θ</i></span>，永远不要漏掉 <b><span class="m"><i>r</i></span></b>。</li>
+        <li><b>幂级数收敛域</b>：求完收敛半径后，必须<b>单独检验左右两个端点</b>。</li>
+        <li><b>矩阵数乘行列式</b>：<span class="m">|<i>kA</i>| = <i>k</i><sup><i>n</i></sup>|<i>A</i>|</span>，不是 <span class="m"><i>k</i>|<i>A</i>|</span>！</li>
+        <li><b>初等变换求逆</b>：只能做<b>行变换</b>，不能行、列混用；解矩阵方程注意左乘右乘顺序。</li>
+        <li><b>方差运算</b>：独立时 <span class="m"><i>D</i>(<i>X</i> − <i>Y</i>) = <i>D</i>(<i>X</i>) + <i>D</i>(<i>Y</i>)</span>，中间是<b>加号</b>不是减号！</li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<button id="backTop" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+
+<script>
+  function toggleQuiz() {
+    const body = document.body;
+    const btn = document.getElementById('quizBtn');
+    const mBtn = document.getElementById('mobileQuizBtn');
+    const isQuiz = body.classList.toggle('quiz-mode');
+    btn.classList.toggle('active', isQuiz);
+    btn.textContent = isQuiz ? '👁️ 退出背诵遮罩模式' : '🧠 开启背诵遮罩自测';
+    if (mBtn) {
+      mBtn.classList.toggle('active', isQuiz);
+      mBtn.textContent = isQuiz ? '👁️ 退出' : '🧠 遮罩';
+    }
+    if (!isQuiz) {
+      document.querySelectorAll('.mask.revealed').forEach(el => el.classList.remove('revealed'));
+    }
+  }
+  function openDrawer() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('drawerBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('drawerBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.nav-list a').forEach(a => {
+    a.addEventListener('click', closeDrawer);
+  });
+  document.addEventListener('click', function(e) {
+    if (!document.body.classList.contains('quiz-mode')) return;
+    const target = e.target.closest('.mask');
+    if (target) target.classList.toggle('revealed');
+  });
+  window.addEventListener('scroll', function() {
+    const bt = document.getElementById('backTop');
+    if (bt) bt.classList.toggle('show', window.scrollY > 360);
+  }, { passive: true });
+</script>
+</body>
+</html>

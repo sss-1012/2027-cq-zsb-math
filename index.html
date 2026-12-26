@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>2027 重庆专升本《高数 + 计算机基础》双科必背速记手册</title>
+<title>2027 重庆专升本《高数 + 计算机 + 英语语法》三科必背速记手册</title>
 <style>
   :root {
     --bg: #f6f7fb;
@@ -140,8 +140,8 @@
   .sidebar-sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
   .subject-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
     background: #f1f5f9;
     padding: 4px;
     border-radius: 10px;
@@ -151,13 +151,14 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    padding: 7px 6px;
+    padding: 6px 4px;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all .15s;
     touch-action: manipulation;
+    white-space: nowrap;
   }
   .sub-tab.active {
     background: #fff;
@@ -169,9 +170,9 @@
     background: #f1f5f9;
     padding: 3px;
     border-radius: 8px;
-    gap: 3px;
+    gap: 2px;
   }
-  .mobile-tabs .sub-tab { padding: 4px 9px; font-size: 12.5px; }
+  .mobile-tabs .sub-tab { padding: 4px 8px; font-size: 12px; }
   .subject-panel { display: none; }
   .subject-panel.active { display: block; }
   .nav-group { display: none; }
@@ -179,6 +180,16 @@
   .hero-cs {
     background: linear-gradient(135deg, #0f766e, #0ea5e9) !important;
     box-shadow: 0 8px 24px rgba(14, 165, 233, 0.18);
+  }
+  .hero-en {
+    background: linear-gradient(135deg, #6d28d9, #db2777) !important;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.18);
+  }
+  .eg {
+    display: block;
+    color: #4b5563;
+    font-size: 13.5px;
+    margin-top: 2px;
   }
   code {
     background: #f1f5f9;
@@ -526,13 +537,14 @@
 <body>
 <!-- 手机端吸顶栏 -->
 <header class="mobile-bar">
-  <button class="m-btn" onclick="openDrawer()" aria-label="打开目录">☰ 目录</button>
+  <button class="m-btn" onclick="openDrawer()" aria-label="打开目录">☰</button>
   <div class="mobile-tabs">
-    <button class="sub-tab active" data-subject="math" onclick="switchSubject('math')">📐 高数</button>
-    <button class="sub-tab" data-subject="cs" onclick="switchSubject('cs')">💻 计算机</button>
+    <button class="sub-tab active" data-subject="math" onclick="switchSubject('math')">📐高数</button>
+    <button class="sub-tab" data-subject="cs" onclick="switchSubject('cs')">💻计算机</button>
+    <button class="sub-tab" data-subject="en" onclick="switchSubject('en')">📖英语</button>
   </div>
   <div class="mobile-actions">
-    <button id="mobileQuizBtn" class="m-btn" onclick="toggleQuiz()">🧠 遮罩</button>
+    <button id="mobileQuizBtn" class="m-btn" onclick="toggleQuiz()">🧠遮罩</button>
   </div>
 </header>
 <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
@@ -542,10 +554,11 @@
   <aside id="sidebar" class="sidebar">
     <button class="drawer-close" onclick="closeDrawer()" aria-label="关闭目录">✕</button>
     <div class="sidebar-title">2027 重庆专升本</div>
-    <div class="sidebar-sub">高数 + 计算机基础 · 双科速记</div>
+    <div class="sidebar-sub">高数 · 计算机 · 英语三科速记</div>
     <div class="subject-tabs">
-      <button class="sub-tab active" data-subject="math" onclick="switchSubject('math')">📐 高等数学</button>
-      <button class="sub-tab" data-subject="cs" onclick="switchSubject('cs')">💻 计算机基础</button>
+      <button class="sub-tab active" data-subject="math" onclick="switchSubject('math')">📐 高数</button>
+      <button class="sub-tab" data-subject="cs" onclick="switchSubject('cs')">💻 计算机</button>
+      <button class="sub-tab" data-subject="en" onclick="switchSubject('en')">📖 英语</button>
     </div>
     <div class="toolbar">
       <button id="quizBtn" class="btn" onclick="toggleQuiz()">🧠 开启背诵遮罩自测</button>
@@ -575,6 +588,17 @@
       <li><a href="#cs6">六、算法与程序设计 <span class="nav-tag">★</span></a></li>
       <li><a href="#cs7">七、新技术与信创热点 <span class="nav-tag">★★</span></a></li>
       <li><a href="#cs-traps">🚫 计算机 10 大避坑</a></li>
+    </ul>
+    <ul id="nav-en" class="nav-list nav-group">
+      <li><a href="#en-map">📌 英语考情与分值</a></li>
+      <li><a href="#en1">一、动词时态与被动语态 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#en2">二、非谓语动词全解 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#en3">三、三大从句（定/名/状） <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#en4">四、虚拟语气（必考） <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#en5">五、倒装、强调与反意疑问 <span class="nav-tag">★★★</span></a></li>
+      <li><a href="#en6">六、主谓一致、比较与情态 <span class="nav-tag">★★</span></a></li>
+      <li><a href="#en7">七、应用文写作模板句型 <span class="nav-tag">20分</span></a></li>
+      <li><a href="#en-traps">🚫 英语语法 10 大避坑</a></li>
     </ul>
   </aside>
 
@@ -1559,6 +1583,290 @@
         </ol>
       </section>
     </div><!-- /#subject-cs -->
+
+    <!-- ==================== 大学英语语法 ==================== -->
+    <div id="subject-en" class="subject-panel">
+      <section class="hero hero-en">
+        <h1>2027 重庆专升本《大学英语》核心语法速记手册</h1>
+        <p>紧扣重庆统考大纲 · 7 大高频语法模块 + 应用文万能模板 · 专攻单选/阅读/翻译/写作</p>
+        <div class="hero-pills">
+          <span class="pill">满分 120 分 / 120 分钟</span>
+          <span class="pill">听力 15 + 词汇结构 20 + 阅读 40</span>
+          <span class="pill">翻译 25 + 应用文写作 20</span>
+        </div>
+      </section>
+
+      <!-- 英语考情 -->
+      <section id="en-map" class="module">
+        <div class="module-header">
+          <h2>📌 英语考情与语法提分路线</h2>
+          <span class="badge badge-easy">抓住核心套路，单选+翻译+写作稳拿分</span>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>优先级</th><th>语法模块</th><th>直接提分题型</th></tr></thead>
+          <tbody>
+            <tr><td><b>第一梯队（年年必考）</b></td><td>时态语态、非谓语动词、三大从句</td><td>词汇与结构（20 分）+ 长难句阅读（40 分）+ 汉译英（10 分）</td></tr>
+            <tr><td><b>第二梯队（套路秒杀）</b></td><td>虚拟语气、倒装句、强调句、主谓一致</td><td>几乎纯考固定结构，背熟触发词直接秒选！</td></tr>
+            <tr><td><b>第三梯队（考场抢分）</b></td><td>应用文写作格式与 6 句万能高分模板</td><td>写作稳定 20 分，格式对 + 无语法大错即可稳上 15+</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 英语模块一：时态与语态 -->
+      <section id="en1" class="module">
+        <div class="module-header">
+          <h2>一、动词时态与被动语态</h2>
+          <span class="badge badge-high">考频 ★★★ 每年必考</span>
+        </div>
+
+        <h3>1.1 八大核心时态速查表（抓“时间标志词”秒选！）</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>时态</th><th>主动 / 被动结构</th><th>高频时间标志词与秒杀点</th></tr></thead>
+          <tbody>
+            <tr><td><b>一般现在</b></td><td><code>do/does</code><br><code>am/is/are done</code></td><td><code>always, often, every day</code>；客观真理；<b>主将从现</b>（<code>if/when/unless</code> 从句用一般现在表将来）</td></tr>
+            <tr><td><b>一般过去</b></td><td><code>did</code><br><code>was/were done</code></td><td><code>yesterday, ...ago, last..., in 2020, just now</code></td></tr>
+            <tr><td><b>一般将来</b></td><td><code>will do</code><br><code>will be done</code></td><td><code>tomorrow, next..., in + 一段时间, soon</code></td></tr>
+            <tr><td><b>现在进行</b></td><td><code>am/is/are doing</code><br><code>am/is/are being done</code></td><td><code>now, at present, at the moment, Look!/Listen!</code></td></tr>
+            <tr><td><b>过去进行</b></td><td><code>was/were doing</code><br><code>was/were being done</code></td><td><code>at this time yesterday, when + 过去瞬时动作</code></td></tr>
+            <tr><td><b>现在完成（超级高频）</b></td><td><span class="mask"><code>have/has done</code><br><code>have/has been done</code></span></td><td><code>since + 过去点</code>, <code>for + 一段时间</code>, <code>so far</code>, <code>up to now</code>, <code>in the past/last few years</code>, <code>already/yet</code>；<b><code>It is the first time that + 现在完成时</code></b></td></tr>
+            <tr><td><b>过去完成（过去的过去）</b></td><td><span class="mask"><code>had done</code><br><code>had been done</code></span></td><td><code>by + 过去时间</code>, <code>by the end of last...</code>, <code>before + 过去动作</code>；<b><code>Hardly had...when</code> / <code>No sooner had...than</code></b></td></tr>
+            <tr><td><b>将来完成</b></td><td><span class="mask"><code>will have done</code><br><code>will have been done</code></span></td><td><code>by + 将来时间</code>（如 <code>by next year / by the end of this month</code>）</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>1.2 主动表被动 &amp; 无被动语态（高频坑！）</h3>
+        <ul>
+          <li><b>主动形式表被动意义</b>：
+            <ul>
+              <li><span class="mask"><code>need / want / require + doing</code> = <code>to be done</code></span>（需要被……，如 <code>The bike needs repairing.</code>）</li>
+              <li><span class="mask"><code>be worth doing</code></span>（值得被做）；感官系动词 <code>look / smell / taste / sound / feel</code></li>
+              <li>表示主语内在属性：<code>sell / wash / write / read / open + well/easily</code>（如 <code>The book sells well.</code>）</li>
+            </ul>
+          </li>
+          <li><b>绝无被动语态的词</b>：<span class="mask"><code>happen, occur, take place, break out, belong to, consist of, come out</code></span>（见被动形式直接排除！）。</li>
+        </ul>
+      </section>
+
+      <!-- 英语模块二：非谓语动词 -->
+      <section id="en2" class="module">
+        <div class="module-header">
+          <h2>二、非谓语动词全解（to do / doing / done）</h2>
+          <span class="badge badge-high">考频 ★★★ 每年 3~5 题</span>
+        </div>
+
+        <div class="box box-formula">
+          <div class="formula-row">
+            <div class="formula-item"><code>to do</code> = <span class="mask"><b>将来 / 目的</b></span></div>
+            <div class="formula-item"><code>doing</code> = <span class="mask"><b>主动 / 进行</b></span></div>
+            <div class="formula-item"><code>done</code> = <span class="mask"><b>被动 / 完成</b></span></div>
+          </div>
+        </div>
+        <div class="box box-tip">
+          📌 <b>非谓语做题三步法</b>：① <b>判谓语</b>（句子已有谓语动词且无连词 → 必选非谓语）；② <b>找逻辑主语</b>（作状语看主句主语，作定语看被修饰名词）；③ <b>定主被动与先后</b>（主动 <code>doing</code> / 被动 <code>done</code> / 先于谓语发生用完成式 <code>having done / having been done</code>）。
+        </div>
+
+        <h3>2.1 必背高频动词搭配</h3>
+        <ul>
+          <li><b>只接 <code>doing</code> 的动词</b>：<code>avoid, miss, delay/put off, suggest/advise, finish, practice, enjoy, imagine, can't help, admit, deny, escape, risk, keep, mind, consider</code>。
+            <span class="eg">🗣️ <b>口诀</b>：“避免错过少延期，建议完成多练习；喜欢想象禁不住，承认否定莫逃避；冒险保持不介意。”</span>
+          </li>
+          <li><b>带介词 <code>to</code> 后必须接 <code>doing</code>（头号高频坑！）</b>：
+            <span class="mask"><code>look forward to</code>（期待）、<code>be/get used to</code>（习惯于）、<code>pay attention to</code>、<code>devote...to</code>、<code>object to</code>（反对）、<code>lead to</code>、<code>contribute to</code>、<code>stick to</code></span> + <b><code>doing</code></b>！
+          </li>
+          <li><b>只接 <code>to do</code> 的动词</b>：<code>decide, hope, wish, want, refuse, manage, afford, promise, pretend, plan, fail, expect, agree, offer</code>。</li>
+          <li><b>接 <code>to do</code> vs <code>doing</code> 意思大不同</b>：
+            <ul>
+              <li><code>remember / forget / regret</code>：<code>+ to do</code>（<b>未做</b>），<code>+ doing</code>（<b>已做</b>）</li>
+              <li><code>stop</code>：<code>+ to do</code>（停下来去做另一事），<code>+ doing</code>（停止正在做的事）</li>
+              <li><code>try</code>：<code>+ to do</code>（尽力做），<code>+ doing</code>（尝试做）；<code>mean</code>：<code>+ to do</code>（打算），<code>+ doing</code>（意味着）</li>
+            </ul>
+          </li>
+          <li><b>使役/感官动词省 <code>to</code></b>：<code>make / let / have / see / hear / watch / notice + sb. + do</code>；⚠️ <b>变被动必须把 <code>to</code> 还原</b>（<code>sb. be made to do</code>）。</li>
+          <li><b><code>with</code> 复合结构 / 独立主格</b>：<code>with + 宾语 + doing(主动) / done(被动) / to do(将来)</code>（如 <code>With the work finished, he went home.</code>）。</li>
+        </ul>
+      </section>
+
+      <!-- 英语模块三：三大从句 -->
+      <section id="en3" class="module">
+        <div class="module-header">
+          <h2>三、三大从句（定语 / 名词性 / 状语从句）</h2>
+          <span class="badge badge-high">考频 ★★★ 核心长难句</span>
+        </div>
+
+        <h3>3.1 定语从句（修饰名词）</h3>
+        <ul>
+          <li><b>选关系代词还是关系副词？</b>：
+            <ul>
+              <li>从句<b>缺主语 / 宾语 / 表语</b> → 用关系代词 <code>that, which, who, whom, whose</code>（表“谁的”）。</li>
+              <li>从句<b>不缺主宾表</b>（缺时间/地点/原因状语）→ 用关系副词 <span class="mask"><code>when / where / why</code>（= 介词 + <code>which</code>）</span>。</li>
+            </ul>
+          </li>
+          <li><b>只能用 <code>which</code> 不用 <code>that</code>（必考！）</b>：① <span class="mask"><b>非限制性定语从句（逗号后面！）</b></span>；② <span class="mask"><b>介词后面</b>（<code>in which, by which</code>）</span>。</li>
+          <li><b>只能用 <code>that</code> 不用 <code>which</code></b>：先行词为不定代词（<code>all, everything, nothing, little</code>）；被最高级/序数词/<code>the only / the very</code> 修饰；既有人又有物。</li>
+          <li><b><code>as</code> 引导定语从句</b>：固定搭配 <code>the same...as</code>、<code>such...as</code>；非限制性可放句首（<code>As is known to all</code> 众所周知）。</li>
+        </ul>
+
+        <h3>3.2 名词性从句（主 / 宾 / 表 / 同位语从句）</h3>
+        <ul>
+          <li><b>铁律</b>：所有名词性从句一律用 <b>陈述语序（主语 + 谓语）</b>！</li>
+          <li><b><code>that</code> vs <code>what</code> 秒杀口诀</b>：<span class="mask"><b>“不缺成分无意义用 <code>that</code>，缺主/宾/表且意为‘……的事情/东西’用 <code>what</code>”</b></span>。</li>
+          <li><b>只能用 <code>whether</code> 不用 <code>if</code> 的 5 种情况</b>：主语从句句首、表语/同位语从句、介词后面、紧跟 <code>or not</code>、后接 <code>to do</code>。</li>
+          <li><b>同位语从句</b>：跟在抽象名词（<code>fact, news, idea, hope, truth, doubt, belief</code>）后，用 <code>that</code> 解释说明具体内容（从句完整不缺成分）。</li>
+        </ul>
+
+        <h3>3.3 状语从句高频连词</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>类型</th><th>高频引导词与避坑点</th></tr></thead>
+          <tbody>
+            <tr><td><b>时间</b></td><td><code>when / while / as</code>；<code>not...until</code>（直到……才）；<code>as soon as / the moment / immediately</code>（一……就）</td></tr>
+            <tr><td><b>条件</b></td><td><code>if</code>, <code>unless</code>（= <code>if...not</code> 除非）, <code>as long as</code>（只要）, <code>in case</code>（以防）—— <b>主将从现！</b></td></tr>
+            <tr><td><b>让步</b></td><td><code>although / though</code>（⚠️ <b>绝不能与 <code>but</code> 连用！</b>）；<code>even if / even though</code>；<code>while</code>（放句首表“尽管”）；<code>no matter + 疑问词</code></td></tr>
+            <tr><td><b>目的 / 结果</b></td><td><code>so that / in order that</code>（目的）；<code>so + adj./adv. + that</code> vs <code>such + (a/an) + adj. + n. + that</code>（⚠️ <b><code>many / much / few / little(少)</code> 前永远用 <code>so</code>！</b>）</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 英语模块四：虚拟语气 -->
+      <section id="en4" class="module">
+        <div class="module-header">
+          <h2>四、虚拟语气</h2>
+          <span class="badge badge-high">考频 ★★★ 套路最死，必拿分</span>
+        </div>
+
+        <h3>4.1 <code>if</code> 非真实条件句（口诀：从句退一格，主句 would + 对应）</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>假设时间</th><th><code>if</code> 从句动词</th><th>主句动词</th></tr></thead>
+          <tbody>
+            <tr><td><b>与现在事实相反</b></td><td><span class="mask"><code>did / were</code></span></td><td><span class="mask"><code>would / could / should / might + do</code></span></td></tr>
+            <tr><td><b>与过去事实相反</b></td><td><span class="mask"><code>had done</code></span></td><td><span class="mask"><code>would / could / should / might + have done</code></span></td></tr>
+            <tr><td><b>与将来事实相反</b></td><td><span class="mask"><code>did / were to do / should do</code></span></td><td><span class="mask"><code>would / could / should / might + do</code></span></td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:13.5px;color:var(--muted);">💡 <b>省略 <code>if</code> 倒装</b>：把 <code>were / had / should</code> 提前至句首，如 <code>Had I known it earlier, I would have helped you.</code></p>
+
+        <h3>4.2 “一坚持二命令三建议四要求”虚拟（高频必考！）</h3>
+        <div class="box box-mnem">
+          🗣️ <b>口诀（从句谓语一律用 <span class="mask"><code>(should) + 动词原形</code></span>）</b>：<br>
+          • <b>一坚持</b>：<code>insist</code>；　<b>二命令</b>：<code>order, command</code>；　<b>三建议</b>：<code>suggest, advise, propose/recommend</code>；　<b>四要求</b>：<code>demand, require, request, ask</code>。<br>
+          • 同理：<code>It is important / necessary / essential / natural / strange that + 主语 + (should) do</code>。
+        </div>
+        <div class="box box-trap">
+          ⚠️ <b>超级陷阱</b>：<code>suggest</code> 表<b>“暗示/表明”</b>、<code>insist</code> 表<b>“坚持认为（客观事实）”</b>时，<b>不用虚拟</b>，按正常时态！
+        </div>
+
+        <h3>4.3 四大固定虚拟句型</h3>
+        <ul>
+          <li><b><code>wish / if only / as if</code></b>：对现在用 <code>did / were</code>；对过去用 <code>had done</code>；对将来用 <code>would / could do</code>。</li>
+          <li><b><code>would rather + that</code></b>：现在/将来用 <code>did</code>；过去用 <code>had done</code>。</li>
+          <li><b><code>It is (high / about) time that</code></b>：<span class="mask"><b><code>did</code> 或 <code>should do</code></b></span>（<code>should</code> 不可省！）。</li>
+          <li><b>含蓄虚拟标志词</b>：<code>without / but for</code>（要不是……）、<code>otherwise / or</code>（否则）→ 主句用 <code>would do / would have done</code>。</li>
+        </ul>
+      </section>
+
+      <!-- 英语模块五：倒装、强调与特殊句式 -->
+      <section id="en5" class="module">
+        <div class="module-header">
+          <h2>五、倒装句、强调句与反意疑问句</h2>
+          <span class="badge badge-high">考频 ★★★ 见标志词秒选</span>
+        </div>
+
+        <h3>5.1 部分倒装（助动词 / 情态动词 / be 提到主语前）四大触发器</h3>
+        <ol>
+          <li><b>否定/半否定词放句首</b>：<span class="mask"><code>never, seldom, rarely, hardly, scarcely, little, nowhere, by no means, in no way, not only...but also, not until</code></span>。
+            <span class="eg">⚠️ <b>高频考法</b>：<code>Not until...</code> <b>主句倒装，从句不倒装</b>；<code>Hardly had + 主 + done...when + 过去式</code>；<code>No sooner had + 主 + done...than + 过去式</code>。</span>
+          </li>
+          <li><b><code>Only + 状语</code> 放句首</b>（如 <code>Only in this way can we succeed.</code>；⚠️ <code>Only + 主语</code> 不倒装！）。</li>
+          <li><b><code>So / Such...that</code> 放句首</b>（<code>So fast did he run that...</code>）。</li>
+          <li><b><code>So / Neither / Nor + 助动词 + 主语</code></b>（“……也是 / 也不是”）。</li>
+        </ol>
+        <ul>
+          <li><b><code>as / though</code> 让步倒装</b>：<code>名词(去冠词) / 形容词 / 副词 / 动词 + as + 主 + 谓</code>（如 <code>Child as he is, he knows a lot.</code>）。</li>
+          <li><b>完全倒装</b>：<code>here / there / now / then</code> 或方位介词短语放句首 + 动词 + 名词主语（代词不倒装：<code>Here you are.</code>）。</li>
+        </ul>
+
+        <h3>5.2 强调句型 &amp; 反意疑问句</h3>
+        <ul>
+          <li><b>强调句结构</b>：<span class="mask"><code>It is / was + 被强调部分 + that / who + 其余部分</code></span>（⚠️ <b>去壳检验法</b>：删掉 <code>It is/was...that</code> 后剩下的是完整句子，就是强调句！<code>It was not until...that...</code> <b>不倒装</b>！）。</li>
+          <li><b>反意疑问句高频坑</b>：
+            <ul>
+              <li>含 <code>hardly / seldom / little / few / never</code> 视为<b>否定</b>，反问用<b>肯定</b>！</li>
+              <li><code>Let's..., shall we?</code>；　<code>Let us..., will you?</code></li>
+              <li>否定前移（<code>I don't think / believe + 从句</code>）：反问<b>从句</b>且用<b>肯定</b>（如 <code>I don't think he is right, is he?</code>）。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 英语模块六：主谓一致、比较与情态 -->
+      <section id="en6" class="module">
+        <div class="module-header">
+          <h2>六、主谓一致、比较级与情态动词</h2>
+          <span class="badge badge-mid">考频 ★★ 细节提分</span>
+        </div>
+        <ul>
+          <li><b>就近原则（看最近主语）</b>：<span class="mask"><code>either...or</code>, <code>neither...nor</code>, <code>not only...but also</code>, <code>not...but</code>, <code>there be</code></span>。</li>
+          <li><b>就远原则（看最前主语！）</b>：<span class="mask"><code>with, together with, along with, as well as, besides, except, including, rather than</code></span>。</li>
+          <li><b>单复数高频对比</b>：
+            <ul>
+              <li><span class="mask"><code>the number of + 复名</code>（……的数量）→ <b>单数</b></span>；　<span class="mask"><code>a number of + 复名</code>（许多）→ <b>复数</b></span>！</li>
+              <li><code>each / every / more than one + 单名</code>、动名词/不定式/从句作主语、时间/金钱/距离作整体 → 一律<b>单数</b>！</li>
+            </ul>
+          </li>
+          <li><b>比较级高频考点</b>：<code>the + 比较级..., the + 比较级...</code>（越……越……）；修饰比较级用 <code>much / far / even / a lot / a little</code>（<b>绝不用 <code>very</code></b>）；倍数表达：<code>倍数 + as 原级 as</code> / <code>倍数 + 比较级 than</code> / <code>倍数 + the size/length of</code>。</li>
+          <li><b>情态动词表推测与责备</b>：肯定推测 <code>must be / must have done</code>；否定推测 <code>can't be / can't have done</code>；本该做却没做 <span class="mask"><code>should / ought to have done</code></span>；本不必做却做了 <span class="mask"><code>needn't have done</code></span>。</li>
+        </ul>
+      </section>
+
+      <!-- 英语模块七：应用文写作模板 -->
+      <section id="en7" class="module">
+        <div class="module-header">
+          <h2>七、应用文写作格式与万能加分句型（20 分必拿）</h2>
+          <span class="badge badge-easy">稳拿 15+ 分的考场模板</span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>标准书信 5 步格式</h4>
+            <ol>
+              <li><b>称呼</b>：<code>Dear Sir or Madam,</code> / <code>Dear Li Ming,</code></li>
+              <li><b>第一段（表明目的）</b>：写明身份 + 写信目的</li>
+              <li><b>第二段（主体 2~3 点）</b>：分点陈述理由/建议/细节</li>
+              <li><b>第三段（结尾）</b>：表达感谢 + 期待回复</li>
+              <li><b>落款</b>：<code>Yours sincerely,</code> + 下一行署名（<code>Li Hua</code>）</li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <h4>6 句万能高分模板句（直接套用！）</h4>
+            <ul>
+              <li><b>开头</b>：<code>I am writing to express my sincere gratitude / apology / suggestions regarding...</code></li>
+              <li><b>分点过渡</b>：<code>First and foremost, ... / Furthermore, ... / Last but not least, ...</code></li>
+              <li><b>倒装加分</b>：<code>Not only does it help us..., but it also improves...</code></li>
+              <li><b>强调加分</b>：<code>It is ... that plays a vital role in...</code></li>
+              <li><b>结尾</b>：<code>I would appreciate it if you could take my advice into consideration. I am looking forward to your early reply.</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 英语避坑清单 -->
+      <section id="en-traps" class="module">
+        <div class="module-header">
+          <h2>🚫 英语语法 10 大丢分避坑清单</h2>
+          <span class="badge badge-high">做题前扫一眼</span>
+        </div>
+        <ol>
+          <li><b><code>although / though</code> 绝不能与 <code>but</code> 连用</b>；<code>because</code> 绝不能与 <code>so</code> 连用。</li>
+          <li><b><code>look forward to / be used to / pay attention to</code></b> 里的 <code>to</code> 是介词，后面必接 <b><code>doing</code></b>！</li>
+          <li><b>非限制性定语从句（逗号后）和介词后</b>，绝对不能用 <code>that</code>，只能用 <code>which / who</code>。</li>
+          <li><b><code>the number of</code> 谓语用单数</b>，<code>a number of</code> 谓语用复数。</li>
+          <li><b><code>Not until</code> 放句首</b>：只倒装主句，从句不倒装；<code>It was not until...that</code> 强调句不倒装。</li>
+          <li><b><code>be made / seen / heard</code> 变被动</b>时，后面必须还原 <code>to</code>（<code>be made to do</code>）。</li>
+          <li><b><code>suggest</code> 表“暗示”、<code>insist</code> 表“坚持认为”</b>时不用虚拟语气。</li>
+          <li><b><code>happen / take place / belong to / consist of</code></b> 没有被动语态。</li>
+          <li><b><code>It is high time that</code></b> 后只能用 <code>did</code> 或 <code>should do</code>（不能用 <code>do</code>）。</li>
+          <li><b><code>many / much / few / little(少)</code></b> 前面只能用 <code>so</code>，绝不能用 <code>such</code>！</li>
+        </ol>
+      </section>
+    </div><!-- /#subject-en -->
   </main>
 </div>
 
@@ -1585,7 +1893,7 @@
     btn.textContent = isQuiz ? '👁️ 退出背诵遮罩模式' : '🧠 开启背诵遮罩自测';
     if (mBtn) {
       mBtn.classList.toggle('active', isQuiz);
-      mBtn.textContent = isQuiz ? '👁️ 退出' : '🧠 遮罩';
+      mBtn.textContent = isQuiz ? '👁️退出' : '🧠遮罩';
     }
     if (!isQuiz) {
       document.querySelectorAll('.mask.revealed').forEach(el => el.classList.remove('revealed'));
@@ -1613,17 +1921,18 @@
     const bt = document.getElementById('backTop');
     if (bt) bt.classList.toggle('show', window.scrollY > 360);
   }, { passive: true });
-  // Initialize subject from hash or localStorage
   (function init() {
     const h = location.hash;
     if (h === '#cs' || h.startsWith('#cs')) {
       switchSubject('cs', false);
+    } else if (h === '#en' || h.startsWith('#en')) {
+      switchSubject('en', false);
     } else if (h === '#math' || h.startsWith('#m')) {
       switchSubject('math', false);
     } else {
       try {
         const saved = localStorage.getItem('zsb_subject');
-        if (saved === 'cs') switchSubject('cs', false);
+        if (saved === 'cs' || saved === 'en') switchSubject(saved, false);
       } catch (e) {}
     }
   })();
